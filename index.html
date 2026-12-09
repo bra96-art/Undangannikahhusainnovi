@@ -26,20 +26,23 @@ display:flex;
 align-items:center;
 justify-content:center;
 padding:18px;
-background:linear-gradient(180deg,#ffd9ec,#cdeeff);
+position:relative;
+background:#000000 url('bg.gif') center/cover no-repeat;
 }
 .coverBox{
-background-color:#ffffff;
+background-color:rgba(255,255,255,0.94);
 background-image:url('bingkai.png');
 background-position:center;
-background-size:100% 100%;
+background-size:contain;
 background-repeat:no-repeat;
 border-radius:10px;
-padding:110px 44px 130px;
+padding:86px 38px 100px;
 text-align:center;
 max-width:420px;
 width:100%;
-box-shadow:0 22px 44px rgba(0,0,0,0.18);
+box-shadow:0 22px 44px rgba(0,0,0,0.35);
+position:relative;
+z-index:2;
 }
 .coverTitle{
 letter-spacing:4px;
@@ -96,6 +99,7 @@ box-shadow:0 10px 20px rgba(255,143,184,0.35);
 font-family:'Jost',sans-serif;
 font-weight:500;
 transition:transform 0.3s;
+text-decoration:none;
 }
 .btn:hover{
 transform:translateY(-2px) scale(1.02);
@@ -104,12 +108,12 @@ transform:translateY(-2px) scale(1.02);
 background-color:#ffffff;
 background-image:url('bingkai.png');
 background-position:center;
-background-size:100% 100%;
+background-size:contain;
 background-repeat:no-repeat;
 max-width:480px;
 width:100%;
 margin:0 auto;
-padding:110px 46px 130px;
+padding:86px 40px 104px;
 text-align:center;
 box-shadow:0 16px 36px rgba(0,0,0,0.14);
 opacity:0;
@@ -498,6 +502,29 @@ transform:rotate(-1deg);
 <div id="list" style="width:100%"></div>
 </div>
 <div class="jarak"></div>
+<div class="lembar reveal" id="amplop">
+<h2>Amplop Digital</h2>
+<p>Do'a restu Anda merupakan hadiah terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, kami sediakan:</p>
+<div class="kartu">
+<b>Bank BCA</b><br>
+<span id="rekBca">123 456 7890</span><br>
+a.n. <span id="rekBcaNama">Raka Aditya</span><br>
+<button class="btn" onclick="salin('rekBca')">Salin Nomor</button>
+</div>
+<div class="kartu">
+<b>Bank BRI</b><br>
+<span id="rekBri">0987 6543 210</span><br>
+a.n. <span id="rekBriNama">Sinta Dewi</span><br>
+<button class="btn" onclick="salin('rekBri')">Salin Nomor</button>
+</div>
+<div class="kartu">
+<b>DANA / OVO</b><br>
+<span id="rekDana">0812 3456 7890</span><br>
+a.n. <span id="rekDanaNama">Raka & Sinta</span><br>
+<button class="btn" onclick="salin('rekDana')">Salin Nomor</button>
+</div>
+</div>
+<div class="jarak"></div>
 <div class="lembar reveal">
 <img id="fotoPenutup" class="oval" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
 <p>Atas kehadiran dan do'a restu dari Bapak/Ibu/Saudara/i sekalian, kami mengucapkan Terima Kasih.</p>
@@ -505,8 +532,6 @@ transform:rotate(-1deg);
 <p id="teksSalam" style="font-style:italic">Wassalamu'alaikum Wr. Wb.</p>
 <p style="margin-top:14px">Kami yang berbahagia</p>
 <h2 id="namaPenutup" style="color:#5aa8d8">Raka & Sinta</h2>
-<div class="kartu"><b>Bank BCA</b><br><span id="rekBca">123 456 7890</span> a.n. Raka</div>
-<div class="kartu"><b>Bank BRI</b><br><span id="rekBri">0987 6543 210</span> a.n. Sinta</div>
 </div>
 </div>
 <div id="adminModal">
@@ -551,6 +576,12 @@ transform:rotate(-1deg);
 <input id="admTempat">
 <label>Alamat</label>
 <input id="admAlamat">
+<label>Rekening BCA</label>
+<input id="admBca">
+<label>Rekening BRI</label>
+<input id="admBri">
+<label>Rekening DANA</label>
+<input id="admDana">
 <button class="btn" onclick="simpanAdmin()">Simpan Semua</button>
 <button class="btn" style="background:#555555" onclick="resetAdmin()">Reset Semua</button>
 </div>
@@ -566,7 +597,7 @@ transform:rotate(-1deg);
 <audio id="musik" loop></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalRevisi') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalMawar2') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -601,6 +632,9 @@ setT('teksPembuka', cfg.pembuka);
 setT('teksPenutup', cfg.penutup);
 setT('namaTempat', cfg.tempat);
 setT('alamatTempat', cfg.alamat);
+setT('rekBca', cfg.bca);
+setT('rekBri', cfg.bri);
+setT('rekDana', cfg.dana);
 if(cfg.namaPria && cfg.namaWanita){
 let a = cfg.namaPria.split(' ')[0];
 let b = cfg.namaWanita.split(' ')[0];
@@ -630,6 +664,9 @@ document.getElementById('admPembuka').value = cfg.pembuka || '';
 document.getElementById('admPenutup').value = cfg.penutup || '';
 document.getElementById('admTempat').value = cfg.tempat || '';
 document.getElementById('admAlamat').value = cfg.alamat || '';
+document.getElementById('admBca').value = cfg.bca || '';
+document.getElementById('admBri').value = cfg.bri || '';
+document.getElementById('admDana').value = cfg.dana || '';
 }
 function uploadFoto(inp, id){
 let f = inp.files[0];
@@ -640,7 +677,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg[id] = e.target.result;
 document.getElementById(id).src = e.target.result;
-localStorage.setItem('cfgFinalRevisi', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMawar2', JSON.stringify(cfg));
 alert('Foto terpasang');
 };
 r.readAsDataURL(f);
@@ -653,7 +690,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalRevisi', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMawar2', JSON.stringify(cfg));
 alert('MP3 terpasang: ' + f.name);
 }
 function simpanAdmin(){
@@ -675,12 +712,15 @@ cfg.pembuka = document.getElementById('admPembuka').value.trim();
 cfg.penutup = document.getElementById('admPenutup').value.trim();
 cfg.tempat = document.getElementById('admTempat').value.trim();
 cfg.alamat = document.getElementById('admAlamat').value.trim();
-localStorage.setItem('cfgFinalRevisi', JSON.stringify(cfg));
+cfg.bca = document.getElementById('admBca').value.trim();
+cfg.bri = document.getElementById('admBri').value.trim();
+cfg.dana = document.getElementById('admDana').value.trim();
+localStorage.setItem('cfgFinalMawar2', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalRevisi');
+localStorage.removeItem('cfgFinalMawar2');
 location.reload();
 }
 function bukaAdmin(){
@@ -688,6 +728,11 @@ document.getElementById('adminModal').style.display = 'block';
 }
 function tutupAdmin(){
 document.getElementById('adminModal').style.display = 'none';
+}
+function salin(id){
+let teks = document.getElementById(id).textContent.trim();
+navigator.clipboard.writeText(teks);
+alert('Nomor tersalin: ' + teks);
 }
 applyCfg();
 function bukaUndangan(){
@@ -728,7 +773,7 @@ el('s').textContent = String(ss).padStart(2,'0');
 function pilihHadir(v){
 document.getElementById('hadir').value = v;
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalRevisi') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalMawar2') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -745,7 +790,7 @@ alert('Isi nama & ucapan ya');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalRevisi', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalMawar2', JSON.stringify(tamu));
 tampil();
 alert('Makasih');
 }
@@ -762,4 +807,4 @@ document.querySelectorAll('.reveal').forEach(el=>o.observe(el));
 }
 </script>
 </body>
-</html>
+  </html>
