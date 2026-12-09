@@ -371,8 +371,10 @@ font-style:italic;
 #navBawah{
 position:fixed;
 bottom:12px;
-left:50%;
-transform:translateX(-50%);
+left:12px;
+right:12px;
+margin:0 auto;
+max-width:480px;
 background:#ffffff;
 border-radius:20px;
 padding:6px;
@@ -381,19 +383,18 @@ gap:4px;
 z-index:999;
 box-shadow:0 10px 22px rgba(51,65,85,0.16);
 border:1px solid rgba(201,168,106,0.35);
-width:94%;
-max-width:480px;
 box-sizing:border-box;
 }
 #navBawah button{
-flex:1;
+flex:1 1 0;
+min-width:0;
 background:transparent;
 border:none;
-padding:8px 2px;
+padding:8px 1px;
 cursor:pointer;
 border-radius:14px;
 font-family:'Plus Jakarta Sans',sans-serif;
-font-size:10px;
+font-size:9px;
 font-weight:600;
 color:#2f5d7d;
 display:flex;
@@ -401,9 +402,10 @@ flex-direction:column;
 align-items:center;
 gap:2px;
 line-height:1.1;
+overflow:hidden;
 }
 #navBawah button span{
-font-size:19px;
+font-size:18px;
 line-height:1;
 }
 #navBawah button.active{
@@ -703,7 +705,7 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <audio id="musik" loop preload="none"></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinal6Kotak') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalFixNav') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -814,7 +816,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -831,7 +833,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -845,7 +847,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -858,7 +860,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -889,12 +891,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinal6Kotak');
+localStorage.removeItem('cfgFinalFixNav');
 location.reload();
 }
 function bukaAdmin(){
@@ -988,7 +990,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinal6Kotak') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalFixNav') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -1006,7 +1008,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinal6Kotak', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalFixNav', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
