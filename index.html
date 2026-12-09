@@ -23,7 +23,7 @@ body{margin:0 !important;font-family:'Plus Jakarta Sans',sans-serif;background:l
 .coverBox{background:linear-gradient(180deg,#ffffff 0%,#eef6ff 55%,#fff0f6 100%);border-radius:0;padding:52px 34px;text-align:center;max-width:480px;width:100% !important;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 16px 36px rgba(47,93,125,0.14);border:1.5px solid #8ec9e8;outline:1px solid #c9a86a;outline-offset:-12px;position:relative;z-index:2;overflow:hidden}
 .coverBox:before{content:'';position:absolute;inset:18px;border:1px solid rgba(90,168,216,0.5);border-radius:16px;pointer-events:none}
 .coverTitle{letter-spacing:5px;font-size:12px;color:#5aa8d8;font-family:'Cormorant Garamond',serif;font-weight:700}
-.oval{width:180px;height:255px;object-fit:cover;border-radius:110px 110px 18px 18px;border:4px solid #ffffff;box-shadow:0 12px 24px rgba(51,65,85,0.15);margin:18px auto 12px;display:block;background:#dbeafe}
+.oval{width:100% !important;height:auto !important;object-fit:contain !important;border-radius:16px !important;border:none !important;box-shadow:none !important;margin:14px auto;display:block;background:transparent}
 .script{font-family:'Great Vibes',cursive}
 .judulCover{font-family:'Playfair Display',serif;font-size:34px;font-weight:800;letter-spacing:1px;line-height:1.25;text-align:center;width:100%;margin:6px 0;background:linear-gradient(135deg,#2f5d7d 20%,#5aa8d8 55%,#c9a86a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .tanggalCover{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:17px;color:#5aa8d8;letter-spacing:1px}
@@ -41,7 +41,7 @@ p{line-height:1.85;font-size:15px;font-weight:400}
 .sambutan{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1.9;color:#334155;font-style:italic}
 .ayatBox{background:#ffffff;border-radius:14px;padding:22px;margin:18px 2px;border:1px solid #b8d4e8}
 .ayatTerjemah{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.9;font-size:17px;color:#334155}
-.arch{width:200px;height:270px;object-fit:cover;border-radius:115px 115px 16px 16px;border:4px solid #ffffff;box-shadow:0 12px 24px rgba(51,65,85,0.14);margin:12px auto;display:block;background:#dbeafe}
+.arch{width:100% !important;height:auto !important;object-fit:contain !important;border-radius:16px !important;border:none !important;box-shadow:none !important;margin:12px auto;display:block;background:transparent}
 .namaMempelai{font-family:'Playfair Display',serif;font-weight:700;font-size:27px;margin:6px 0;letter-spacing:0.5px;text-transform:none}
 #namaHome{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;letter-spacing:1px;text-transform:none;color:#2f5d7d}
 #ortuWanita,#ortuPria{font-size:15px;color:#475569}
@@ -63,8 +63,8 @@ p{line-height:1.85;font-size:15px;font-weight:400}
 .pinShadow{width:48px;height:10px;border-radius:50%;background:rgba(47,93,125,0.25);margin-top:10px;animation:bayang 1.4s ease-in-out infinite;position:relative;z-index:2}
 @keyframes bayang{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(.7);opacity:.4}}
 .mapLabel{margin-top:12px;background:#ffffff;border:1.5px solid #c9a86a;color:#2f5d7d;font-weight:600;font-size:13px;padding:8px 16px;border-radius:999px;position:relative;z-index:2;box-shadow:0 6px 14px rgba(47,93,125,0.12);max-width:90%;text-align:center;line-height:1.5}
-.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;width:100%}
-.galeri img{width:100%;height:160px;object-fit:cover;border-radius:14px;border:3px solid #ffffff}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;width:100%}
+.galeri img{width:100% !important;height:auto !important;object-fit:contain !important;border-radius:14px;border:none !important;background:transparent}
 input{width:100%;padding:13px;margin:8px 0;border:1.5px solid #dbeafe;border-radius:12px;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;background:#ffffff}
 textarea{width:100%;padding:13px;margin:8px 0;border:1.5px solid #dbeafe;border-radius:12px;font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;background:#ffffff;resize:vertical}
 input:focus,textarea:focus{outline:none;border-color:#5aa8d8}
@@ -113,7 +113,7 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <span class="bubble" style="left:8%;width:14px;height:14px;animation-duration:11s"></span><span class="bubble" style="left:22%;width:22px;height:22px;animation-duration:14s;animation-delay:2s"></span><span class="bubble" style="left:48%;width:12px;height:12px;animation-duration:9s;animation-delay:4s"></span><span class="bubble" style="left:68%;width:18px;height:18px;animation-duration:12s;animation-delay:1s"></span><span class="bubble" style="left:85%;width:10px;height:10px;animation-duration:10s;animation-delay:3s"></span><span class="bubble" style="left:35%;width:8px;height:8px;animation-duration:8s;animation-delay:5s"></span>
 <div class="cover" id="cover"><div class="coverBox">
 <p class="coverTitle">THE WEDDING OF</p>
-<img id="fotoCover" class="oval" loading="lazy" decoding="async" src="cover.jpg">
+<img id="fotoCover" class="oval" src="cover.jpg">
 <h1 class="judulCover" id="judulCover">Husain & Novi</h1>
 <p class="tanggalCover" id="tglCover">Minggu, 20 Desember 2026</p>
 <div class="tamuBox"><p>Kepada Yth.</p><p>Bpk/Ibu/Saudara/i</p><b id="namaTamu">Tamu Undangan</b><p>di Tempat</p></div>
@@ -122,7 +122,7 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <div id="isi" style="display:none">
 <div class="lembar reveal" id="home">
 <p style="letter-spacing:5px;font-size:12px;color:#5aa8d8;font-family:'Cormorant Garamond',serif;font-weight:700">THE WEDDING OF</p>
-<img id="fotoHome2" class="arch" loading="lazy" decoding="async" src="home.jpg">
+<img id="fotoHome2" class="arch" src="home.jpg">
 <h2 id="namaHome" style="color:#2f5d7d">Husain & Novi</h2>
 <p class="tanggalCover" id="tglHome">Minggu, 20 Desember 2026</p>
 <p style="margin-top:10px">Kepada Yth. <b id="namaTamu2" style="color:#2f5d7d">Tamu Undangan</b></p>
@@ -131,11 +131,11 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <div class="lembar reveal" id="couple">
 <p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
 <p class="sambutan" id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa'ala, kami bermaksud mengundang teman, sahabat, dan saudara untuk hadir di acara pernikahan kami:</p>
-<img id="fotoWanita" class="arch" loading="lazy" decoding="async" src="wanita.jpg">
+<img id="fotoWanita" class="arch" src="wanita.jpg">
 <h2 class="namaMempelai" id="namaWanitaFull" style="color:#c2708f">Novi Dewi Lestari, S.E.</h2>
 <p id="ortuWanita">Putri dari Bapak Bambang Lestari & Ibu Dewi Lestari</p>
 <p class="script" style="font-size:44px;color:#c9a86a;margin:12px 0">&</p>
-<img id="fotoPria" class="arch" loading="lazy" decoding="async" src="pria.jpg">
+<img id="fotoPria" class="arch" src="pria.jpg">
 <h2 class="namaMempelai" id="namaPriaFull" style="color:#2f5d7d">Husain Aditya Pratama, S.T.</h2>
 <p id="ortuPria">Putra dari Bapak Ahmad Pratama & Ibu Siti Pratama</p>
 </div>
@@ -172,8 +172,13 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <div class="lembar reveal" id="gallery">
 <h2 style="color:#2f5d7d">Galeri</h2>
 <p class="kataSimpel" id="kataSimpel">Atas izin Allah, kami dipertemukan dan dipersatukan dalam ikatan suci.</p>
-<img id="fotoHome3" class="oval" loading="lazy" decoding="async" src="home.jpg">
-<div class="galeri"><img id="gal1" src="cover.jpg"><img id="gal2" src="pria.jpg"><img id="gal3" src="wanita.jpg"><img id="gal4" src="cincin.jpg"></div>
+<div class="galeri">
+<img id="gal1" src="home.jpg">
+<img id="gal2" src="pria.jpg">
+<img id="gal3" src="wanita.jpg">
+<img id="gal4" src="cincin.jpg">
+<img id="gal5" src="penutup.jpg">
+</div>
 </div>
 <div class="jarak"></div>
 <div class="lembar reveal" id="wishes">
@@ -216,74 +221,36 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <button class="btn" style="background:#1e293b" onclick="tutupAdmin()">Kembali ke Undangan</button>
 <h2 style="margin:18px 0;color:#2f5d7d">Panel Admin</h2>
 <p style="font-size:13px;color:#666666">Semua bisa diedit + upload file offline dari berkas HP, tanpa link.</p>
-<label>Foto Cover - cuma buat cover awal</label>
-<input type="file" accept="image/*" onchange="uploadFoto(this,'fotoCover')">
-<input id="admFotoCover" placeholder="URL foto cover">
-<label>Foto Home - cuma buat home</label>
-<input type="file" accept="image/*" onchange="uploadFoto(this,'fotoHome2')">
-<input id="admFotoHome" placeholder="URL foto home">
-<label>Foto Penutup - cuma buat penutup</label>
-<input type="file" accept="image/*" onchange="uploadFoto(this,'fotoPenutup')">
-<input id="admFotoPenutup" placeholder="URL foto penutup">
-<label>Foto Pria</label>
-<input type="file" accept="image/*" onchange="uploadFoto(this,'fotoPria')">
-<input id="admFotoPria" placeholder="URL foto pria">
-<label>Foto Wanita</label>
-<input type="file" accept="image/*" onchange="uploadFoto(this,'fotoWanita')">
-<input id="admFotoWanita" placeholder="URL foto wanita">
-<label>Galeri 1-4 (upload)</label>
-<input type="file" accept="image/*" onchange="uploadGaleri(this,0)">
-<input type="file" accept="image/*" onchange="uploadGaleri(this,1)">
-<input type="file" accept="image/*" onchange="uploadGaleri(this,2)">
-<input type="file" accept="image/*" onchange="uploadGaleri(this,3)">
-<label>Galeri URL pisah koma</label>
-<textarea id="admGaleri" rows="2"></textarea>
-<label>Kata Simpel Galeri</label>
-<textarea id="admKataSimpel" rows="2"></textarea>
-<label>QRIS (upload file)</label>
-<input type="file" accept="image/*" onchange="uploadQris(this)">
-<label>Nama Pria Lengkap</label>
-<input id="admNamaPria">
-<label>Ortu Pria</label>
-<input id="admOrtuPria">
-<label>Nama Wanita Lengkap</label>
-<input id="admNamaWanita">
-<label>Ortu Wanita</label>
-<input id="admOrtuWanita">
-<label>Tanggal Tampil</label>
-<input id="admTglTampil">
-<label>Tanggal Countdown (2026-12-20T09:00:00+07:00)</label>
-<input id="admTanggal">
-<label>Musik (upload MP3 dari berkas)</label>
-<input type="file" accept="audio/*" onchange="uploadMp3(this)">
-<label>Musik URL</label>
-<input id="admLagu">
-<label>Sambutan</label>
-<textarea id="admSambutan" rows="3"></textarea>
-<label>Terjemah Ayat</label>
-<textarea id="admAyat" rows="3"></textarea>
-<label>Barakallah Arab</label>
-<textarea id="admBarakArab" rows="2"></textarea>
-<label>Barakallah Arti</label>
-<textarea id="admBarakArti" rows="2"></textarea>
-<label>Jam Akad (contoh: Pukul 09.00 WIB s.d Selesai)</label>
-<input id="admJamAkad">
-<label>Tempat Akad</label>
-<input id="admTempatAkad">
-<label>Alamat Akad / Maps Akad</label>
-<input id="admAlamatAkad">
-<label>Jam Resepsi (contoh: Pukul 11.00 WIB s.d Selesai)</label>
-<input id="admJamResepsi">
-<label>Tempat Resepsi</label>
-<input id="admTempatResepsi">
-<label>Alamat Resepsi / Maps Resepsi</label>
-<input id="admAlamatResepsi">
-<label>Nomor DANA</label>
-<input id="admDana">
-<label>Template WA (pakai {nama} dan {link})</label>
-<textarea id="admWaTemplate" rows="4"></textarea>
-<label>Kirim Undangan ke Tamu via WA (1 nama 1 kiriman, buat 100 tamu ulangin)</label>
-<input id="waNamaTamu" placeholder="Nama tamu, contoh: Budi">
+<label>Foto Cover - cuma buat cover awal</label><input type="file" accept="image/*" onchange="uploadFoto(this,'fotoCover')"><input id="admFotoCover" placeholder="URL foto cover">
+<label>Foto Home - cuma buat home</label><input type="file" accept="image/*" onchange="uploadFoto(this,'fotoHome2')"><input id="admFotoHome" placeholder="URL foto home">
+<label>Foto Penutup - cuma buat penutup</label><input type="file" accept="image/*" onchange="uploadFoto(this,'fotoPenutup')"><input id="admFotoPenutup" placeholder="URL foto penutup">
+<label>Foto Pria</label><input type="file" accept="image/*" onchange="uploadFoto(this,'fotoPria')"><input id="admFotoPria" placeholder="URL foto pria">
+<label>Foto Wanita</label><input type="file" accept="image/*" onchange="uploadFoto(this,'fotoWanita')"><input id="admFotoWanita" placeholder="URL foto wanita">
+<label>Galeri 1-5 (upload) - 1 home, 2 pria, 3 wanita, 4 cincin, 5 penutup</label><input type="file" accept="image/*" onchange="uploadGaleri(this,0)"><input type="file" accept="image/*" onchange="uploadGaleri(this,1)"><input type="file" accept="image/*" onchange="uploadGaleri(this,2)"><input type="file" accept="image/*" onchange="uploadGaleri(this,3)"><input type="file" accept="image/*" onchange="uploadGaleri(this,4)">
+<label>Galeri URL pisah koma</label><textarea id="admGaleri" rows="2"></textarea>
+<label>Kata Simpel Galeri</label><textarea id="admKataSimpel" rows="2"></textarea>
+<label>QRIS (upload file)</label><input type="file" accept="image/*" onchange="uploadQris(this)">
+<label>Nama Pria Lengkap</label><input id="admNamaPria">
+<label>Ortu Pria</label><input id="admOrtuPria">
+<label>Nama Wanita Lengkap</label><input id="admNamaWanita">
+<label>Ortu Wanita</label><input id="admOrtuWanita">
+<label>Tanggal Tampil</label><input id="admTglTampil">
+<label>Tanggal Countdown (2026-12-20T09:00:00+07:00)</label><input id="admTanggal">
+<label>Musik (upload MP3 dari berkas)</label><input type="file" accept="audio/*" onchange="uploadMp3(this)">
+<label>Musik URL</label><input id="admLagu">
+<label>Sambutan</label><textarea id="admSambutan" rows="3"></textarea>
+<label>Terjemah Ayat</label><textarea id="admAyat" rows="3"></textarea>
+<label>Barakallah Arab</label><textarea id="admBarakArab" rows="2"></textarea>
+<label>Barakallah Arti</label><textarea id="admBarakArti" rows="2"></textarea>
+<label>Jam Akad (contoh: Pukul 09.00 WIB s.d Selesai)</label><input id="admJamAkad">
+<label>Tempat Akad</label><input id="admTempatAkad">
+<label>Alamat Akad / Maps Akad</label><input id="admAlamatAkad">
+<label>Jam Resepsi (contoh: Pukul 11.00 WIB s.d Selesai)</label><input id="admJamResepsi">
+<label>Tempat Resepsi</label><input id="admTempatResepsi">
+<label>Alamat Resepsi / Maps Resepsi</label><input id="admAlamatResepsi">
+<label>Nomor DANA</label><input id="admDana">
+<label>Template WA (pakai {nama} dan {link})</label><textarea id="admWaTemplate" rows="4"></textarea>
+<label>Kirim Undangan ke Tamu via WA (1 nama 1 kiriman, buat 100 tamu ulangin)</label><input id="waNamaTamu" placeholder="Nama tamu, contoh: Budi">
 <button class="btn" onclick="kirimWA()">Kirim via WhatsApp</button>
 <button class="btn" onclick="simpanAdmin()">Simpan Semua</button>
 <button class="btn" style="background:#555555" onclick="resetAdmin()">Reset Semua</button>
@@ -298,7 +265,7 @@ let cfg = JSON.parse(localStorage.getItem('cfgFinallOren') || '{}');
 function setT(id, v){ if(v){ document.getElementById(id).textContent = v; } }
 function setS(id, v){ if(v){ document.getElementById(id).src = v; } }
 function applyCfg(){
-setS('fotoCover', cfg.fotoCover); setS('fotoHome2', cfg.fotoHome); setS('fotoHome3', cfg.fotoHome); setS('fotoPenutup', cfg.fotoPenutup);
+setS('fotoCover', cfg.fotoCover); setS('fotoHome2', cfg.fotoHome); setS('fotoPenutup', cfg.fotoPenutup);
 setS('fotoPria', cfg.fotoPria); setS('fotoWanita', cfg.fotoWanita); setS('qrisImg', cfg.qris);
 if(cfg.galeri){ cfg.galeri.split(',').forEach((u,i)=>{ let e = document.getElementById('gal' + (i+1)); if(e && u.trim()){ e.src = u.trim(); } }); }
 setT('namaPriaFull', cfg.namaPria); setT('ortuPria', cfg.ortuPria); setT('namaWanitaFull', cfg.namaWanita); setT('ortuWanita', cfg.ortuWanita);
@@ -342,7 +309,7 @@ document.getElementById('admAlamatResepsi').value = cfg.alamatResepsi || '';
 document.getElementById('admDana').value = cfg.dana || '';
 document.getElementById('admWaTemplate').value = cfg.waTemplate || 'Assalamu\'alaikum Wr. Wb.\n\nTanpa mengurangi rasa hormat, kami mengundang {nama} untuk hadir di acara pernikahan kami.\n\nInfo lengkap undangan bisa dibuka di link berikut:\n{link}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila {nama} berkenan hadir.\n\nTerima kasih.';
 }
-function uploadFoto(inp, id){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ if(id==='fotoCover'){ cfg.fotoCover = e.target.result; setS('fotoCover', e.target.result); } else if(id==='fotoHome2'){ cfg.fotoHome = e.target.result; setS('fotoHome2', e.target.result); setS('fotoHome3', e.target.result); } else if(id==='fotoPenutup'){ cfg.fotoPenutup = e.target.result; setS('fotoPenutup', e.target.result); } else { cfg[id] = e.target.result; document.getElementById(id).src = e.target.result; } localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('Foto terpasang dari berkas'); }; r.readAsDataURL(f); }
+function uploadFoto(inp, id){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ if(id==='fotoCover'){ cfg.fotoCover = e.target.result; setS('fotoCover', e.target.result); } else if(id==='fotoHome2'){ cfg.fotoHome = e.target.result; setS('fotoHome2', e.target.result); } else if(id==='fotoPenutup'){ cfg.fotoPenutup = e.target.result; setS('fotoPenutup', e.target.result); } else { cfg[id] = e.target.result; document.getElementById(id).src = e.target.result; } localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('Foto terpasang dari berkas'); }; r.readAsDataURL(f); }
 function uploadGaleri(inp, idx){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ let id = 'gal' + (idx+1); document.getElementById(id).src = e.target.result; let arr = (cfg.galeri || '').split(','); arr[idx] = e.target.result; cfg.galeri = arr.join(','); localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('Galeri ' + (idx+1) + ' terpasang'); }; r.readAsDataURL(f); }
 function uploadQris(inp){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ cfg.qris = e.target.result; document.getElementById('qrisImg').src = e.target.result; localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('QRIS terpasang'); }; r.readAsDataURL(f); }
 function uploadMp3(inp){ let f = inp.files[0]; if(!f){return;} let url = URL.createObjectURL(f); cfg.lagu = url; document.getElementById('musik').src = url; localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('MP3 terpasang dari berkas: ' + f.name); }
