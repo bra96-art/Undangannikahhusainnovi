@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Undangan Raka dan Sinta</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&family=Marcellus&family=Parisienne&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Undangan Husain & Novi</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Playfair+Display:wght@500;600;700&family=Parisienne&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{
 margin:0;
@@ -16,42 +16,34 @@ scroll-behavior:smooth;
 }
 body{
 font-family:'Jost',sans-serif;
-background:#000000 url('bg.gif') center/cover fixed no-repeat;
+background:linear-gradient(180deg,#ffe6f2 0%,#ffd6e8 35%,#d6efff 70%,#cceeff 100%);
+background-attachment:fixed;
 color:#4a5a6a;
 overflow-x:hidden;
+min-height:100vh;
 }
 .cover{
 min-height:100vh;
 display:flex;
 align-items:center;
 justify-content:center;
-padding:18px;
-position:relative;
-background:#000000 url('bg.gif') center/cover no-repeat;
+padding:20px;
 }
 .coverBox{
-background-color:rgba(255,255,255,0.92);
-background-image:url('bingkai_cover.png');
-background-position:center;
-background-size:100% 100%;
-background-repeat:no-repeat;
-border-radius:10px;
-padding:86px 38px 100px;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(8px);
+border-radius:24px;
+padding:48px 30px;
 text-align:center;
 max-width:420px;
 width:100%;
-box-shadow:0 22px 44px rgba(0,0,0,0.35);
-position:relative;
-z-index:2;
-}
-.coverBox > *{
-position:relative;
-z-index:2;
+box-shadow:0 20px 44px rgba(255,143,184,0.25);
+border:1px solid rgba(255,255,255,0.9);
 }
 .coverTitle{
 letter-spacing:4px;
 font-size:12px;
-color:#8a5a74;
+color:#e86aa8;
 font-family:'Playfair Display',serif;
 font-weight:600;
 }
@@ -61,8 +53,8 @@ height:250px;
 object-fit:cover;
 border-radius:105px 105px 16px 16px;
 border:4px solid #ffffff;
-box-shadow:0 14px 28px rgba(0,0,0,0.18);
-margin:14px auto 10px;
+box-shadow:0 14px 28px rgba(0,0,0,0.15);
+margin:16px auto 10px;
 display:block;
 background:#ffeef6;
 }
@@ -79,7 +71,7 @@ margin:6px 0;
 font-family:'Playfair Display',serif;
 font-weight:600;
 font-size:15px;
-color:#5b8ab0;
+color:#5aa8d8;
 letter-spacing:1px;
 }
 .tamuBox{
@@ -104,48 +96,34 @@ margin-top:18px;
 box-shadow:0 10px 20px rgba(255,143,184,0.35);
 font-family:'Jost',sans-serif;
 font-weight:500;
-transition:transform 0.3s;
 text-decoration:none;
 }
-.btn:hover{
-transform:translateY(-2px) scale(1.02);
-}
 .lembar{
-background-color:rgba(255,255,255,0.92);
-background-image:url('bingkai.png');
-background-position:center;
-background-size:100% 100%;
-background-repeat:no-repeat;
+background:rgba(255,255,255,0.88);
+backdrop-filter:blur(8px);
 max-width:480px;
 width:94%;
 margin:0 auto;
-padding:86px 40px 104px;
+padding:44px 28px;
 text-align:center;
-box-shadow:0 16px 36px rgba(0,0,0,0.20);
+box-shadow:0 16px 36px rgba(0,0,0,0.10);
 opacity:0;
 transform:translateY(26px);
 transition:all 0.9s ease;
 position:relative;
-border-radius:10px;
-}
-.lembar > *{
-position:relative;
-z-index:2;
-background:rgba(255,255,255,0.88);
-border-radius:12px;
-padding:6px 8px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,0.9);
 }
 .lembar.show{
 opacity:1;
 transform:translateY(0);
 }
 .jarak{
-height:100px;
+height:80px;
 }
 h2{
 font-family:'Playfair Display',serif;
 font-weight:700;
-letter-spacing:1px;
 color:#e86aa8;
 font-size:28px;
 margin:12px 0;
@@ -157,37 +135,30 @@ font-weight:300;
 }
 .arab{
 font-family:'Amiri',serif;
-font-size:26px;
-line-height:2.4;
-color:#1e4a66;
-font-weight:700;
-background:#ffffff;
-border-radius:12px;
-padding:14px 10px;
-text-shadow:0 1px 0 #ffffff;
+font-size:20px;
+line-height:2;
+color:#2f5d7d;
+font-weight:400;
 }
 .salamArab{
 font-family:'Amiri',serif;
-font-size:24px;
-font-weight:700;
-line-height:2.2;
-color:#1e4a66;
-background:#ffffff;
-border-radius:12px;
-padding:10px;
+font-size:20px;
+line-height:2;
+color:#2f5d7d;
+font-weight:400;
 }
 .ayatBox{
 background:#ffffff;
 border-radius:16px;
-padding:24px;
-margin:20px 2px;
-border:2px solid #ff8fb8;
+padding:22px;
+margin:18px 2px;
+border:1px solid #ffd6e8;
 }
 .ayatTerjemah{
 font-family:'Playfair Display',serif;
-font-weight:600;
+font-weight:500;
 line-height:1.9;
-font-size:16px;
+font-size:15px;
 color:#3d4a57;
 }
 .arch{
@@ -196,7 +167,7 @@ height:270px;
 object-fit:cover;
 border-radius:115px 115px 16px 16px;
 border:4px solid #ffffff;
-box-shadow:0 14px 28px rgba(0,0,0,0.16);
+box-shadow:0 14px 28px rgba(0,0,0,0.14);
 margin:12px auto;
 display:block;
 background:#eaf6ff;
@@ -220,7 +191,7 @@ color:#ffffff;
 border-radius:16px;
 padding:14px 8px;
 min-width:68px;
-box-shadow:0 8px 18px rgba(0,0,0,0.15);
+box-shadow:0 8px 18px rgba(0,0,0,0.12);
 }
 .count b{
 font-size:24px;
@@ -229,12 +200,12 @@ font-family:'Playfair Display',serif;
 font-weight:700;
 }
 .eventCard{
-background:rgba(255,255,255,0.97);
-border-radius:170px 170px 22px 22px;
-padding:38px 22px 32px;
-margin:22px 6px;
-box-shadow:0 16px 32px rgba(0,0,0,0.12);
-border:2px dashed #ff8fb8;
+background:#ffffff;
+border-radius:20px;
+padding:28px 22px;
+margin:20px 6px;
+box-shadow:0 12px 26px rgba(0,0,0,0.08);
+border:1px solid #ffd6e8;
 width:100%;
 }
 .galeri{
@@ -250,7 +221,7 @@ height:160px;
 object-fit:cover;
 border-radius:16px;
 border:3px solid #ffffff;
-box-shadow:0 8px 18px rgba(0,0,0,0.12);
+box-shadow:0 8px 18px rgba(0,0,0,0.10);
 }
 input{
 width:100%;
@@ -274,7 +245,7 @@ background:#ffffff;
 resize:vertical;
 }
 .kartu{
-background:rgba(255,255,255,0.97);
+background:#ffffff;
 border:1px solid #ffb6d9;
 border-radius:14px;
 padding:16px;
@@ -316,7 +287,7 @@ padding:7px 8px;
 display:flex;
 gap:4px;
 z-index:999;
-box-shadow:0 12px 26px rgba(0,0,0,0.18);
+box-shadow:0 12px 26px rgba(0,0,0,0.15);
 }
 #navBawah button{
 background:transparent;
@@ -345,7 +316,7 @@ color:#ffffff;
 border:none;
 font-size:20px;
 z-index:999;
-box-shadow:0 10px 22px rgba(0,0,0,0.25);
+box-shadow:0 10px 22px rgba(0,0,0,0.20);
 cursor:pointer;
 }
 #adminBtn{
@@ -361,7 +332,7 @@ border:none;
 z-index:999;
 font-size:18px;
 cursor:pointer;
-box-shadow:0 10px 22px rgba(0,0,0,0.25);
+box-shadow:0 10px 22px rgba(0,0,0,0.20);
 }
 #adminModal{
 display:none;
@@ -396,6 +367,19 @@ border:0;
 border-radius:16px;
 margin:14px 0;
 }
+.petal{
+position:fixed;
+top:-30px;
+pointer-events:none;
+z-index:998;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
 .sway{
 animation:sway 3.5s ease-in-out infinite;
 }
@@ -417,7 +401,7 @@ transform:rotate(-1deg);
 <div class="coverBox sway">
 <p class="coverTitle">THE WEDDING OF</p>
 <img id="fotoHome" class="oval" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
-<h1 class="script judulCover" id="judulCover">Raka & Sinta</h1>
+<h1 class="script judulCover" id="judulCover">Husain & Novi</h1>
 <p class="tanggalCover" id="tglCover">Minggu, 20 Desember 2026</p>
 <div class="tamuBox">
 <p>Kepada Yth.</p>
@@ -425,31 +409,31 @@ transform:rotate(-1deg);
 <b id="namaTamu">Tamu Undangan</b>
 <p>di Tempat</p>
 </div>
-<button class="btn" onclick="bukaUndangan()">Buka Undangan</button>
+<button class="btn" onclick="bukaUndangan(event)">Buka Undangan</button>
 </div>
 </div>
 <div id="isi" style="display:none">
 <div class="lembar reveal" id="home">
 <p class="salamArab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
 <p class="arab">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+<p class="script" style="font-size:26px;color:#e86aa8;margin:10px 0" id="teksPembuka">Assalamu'alaikum Wr. Wb.</p>
+<p>Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaa Allah kami akan menyelenggarakan acara pernikahan putra-putri kami:</p>
 <img id="fotoHome2" class="arch" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
-<h2 id="namaHome" style="color:#e86aa8">Raka & Sinta</h2>
+<h2 id="namaHome" style="color:#e86aa8">Husain & Novi</h2>
 <p class="arab">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
 <div class="ayatBox">
 <p class="ayatTerjemah">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
 <p><b>QS. Ar-Rum: 21</b></p>
 </div>
-<p class="script" style="font-size:26px;color:#e86aa8;margin:10px 0" id="teksPembuka">Assalamu'alaikum Wr. Wb.</p>
-<p id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaa Allah kami akan menyelenggarakan acara pernikahan putra-putri kami:</p>
 </div>
 <div class="jarak"></div>
 <div class="lembar reveal" id="couple">
 <img id="fotoWanita" class="arch" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&auto=format&fit=crop">
-<h2 class="namaMempelai" id="namaWanitaFull" style="color:#e86aa8">Sinta Dewi Lestari, S.E.</h2>
+<h2 class="namaMempelai" id="namaWanitaFull" style="color:#e86aa8">Novi Dewi Lestari, S.E.</h2>
 <p id="ortuWanita">Putri dari Bapak Bambang Lestari & Ibu Dewi Lestari</p>
 <p class="script" style="font-size:38px;color:#6fc3f7;margin:12px 0">&</p>
 <img id="fotoPria" class="arch" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop">
-<h2 class="namaMempelai" id="namaPriaFull" style="color:#5aa8d8">Raka Aditya Pratama, S.T.</h2>
+<h2 class="namaMempelai" id="namaPriaFull" style="color:#5aa8d8">Husain Aditya Pratama, S.T.</h2>
 <p id="ortuPria">Putra dari Bapak Ahmad Pratama & Ibu Siti Pratama</p>
 <div class="count">
 <div><b id="d">00</b><span>Hari</span></div>
@@ -532,19 +516,19 @@ transform:rotate(-1deg);
 <div class="kartu">
 <b>Bank BCA</b><br>
 <span id="rekBca">123 456 7890</span><br>
-a.n. <span id="rekBcaNama">Raka Aditya</span><br>
+a.n. <span id="rekBcaNama">Husain Aditya</span><br>
 <button class="btn" onclick="salin('rekBca')">Salin Nomor</button>
 </div>
 <div class="kartu">
 <b>Bank BRI</b><br>
 <span id="rekBri">0987 6543 210</span><br>
-a.n. <span id="rekBriNama">Sinta Dewi</span><br>
+a.n. <span id="rekBriNama">Novi Dewi</span><br>
 <button class="btn" onclick="salin('rekBri')">Salin Nomor</button>
 </div>
 <div class="kartu">
 <b>DANA / OVO</b><br>
 <span id="rekDana">0812 3456 7890</span><br>
-a.n. <span id="rekDanaNama">Raka & Sinta</span><br>
+a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <button class="btn" onclick="salin('rekDana')">Salin Nomor</button>
 </div>
 </div>
@@ -555,7 +539,7 @@ a.n. <span id="rekDanaNama">Raka & Sinta</span><br>
 <p class="script" style="font-size:28px;color:#e86aa8;margin:12px 0" id="teksPenutup">Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fi khair</p>
 <p class="salamArab">وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
 <p style="margin-top:14px">Kami yang berbahagia</p>
-<h2 id="namaPenutup" style="color:#5aa8d8">Raka & Sinta</h2>
+<h2 id="namaPenutup" style="color:#5aa8d8">Husain & Novi</h2>
 </div>
 </div>
 <div id="adminModal">
@@ -621,7 +605,7 @@ a.n. <span id="rekDanaNama">Raka & Sinta</span><br>
 <audio id="musik" loop></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalMewah1') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgGradasi1') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -710,7 +694,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinalMewah1', JSON.stringify(cfg));
+localStorage.setItem('cfgGradasi1', JSON.stringify(cfg));
 alert('Foto terpasang');
 };
 r.readAsDataURL(f);
@@ -723,7 +707,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalMewah1', JSON.stringify(cfg));
+localStorage.setItem('cfgGradasi1', JSON.stringify(cfg));
 alert('MP3 terpasang: ' + f.name);
 }
 function simpanAdmin(){
@@ -748,12 +732,12 @@ cfg.alamat = document.getElementById('admAlamat').value.trim();
 cfg.bca = document.getElementById('admBca').value.trim();
 cfg.bri = document.getElementById('admBri').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
-localStorage.setItem('cfgFinalMewah1', JSON.stringify(cfg));
+localStorage.setItem('cfgGradasi1', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalMewah1');
+localStorage.removeItem('cfgGradasi1');
 location.reload();
 }
 function bukaAdmin(){
@@ -768,13 +752,40 @@ navigator.clipboard.writeText(teks);
 alert('Nomor tersalin: ' + teks);
 }
 applyCfg();
-function bukaUndangan(){
+function hujanBunga(jumlah){
+for(let i=0;i<jumlah;i++){
+let p = document.createElement('div');
+p.className = 'petal';
+p.textContent = Math.random() > 0.5 ? '🌸' : '🌺';
+p.style.left = Math.random()*100 + 'vw';
+p.style.fontSize = (14 + Math.random()*18) + 'px';
+p.style.animationDuration = (2.5 + Math.random()*2) + 's';
+p.style.animationDelay = (Math.random()*0.6) + 's';
+document.body.appendChild(p);
+setTimeout(()=>p.remove(), 5500);
+}
+}
+let terakhirScroll = 0;
+window.addEventListener('scroll', ()=>{
+let sekarang = Date.now();
+if(sekarang - terakhirScroll > 1200){
+hujanBunga(8);
+terakhirScroll = sekarang;
+}
+});
+document.addEventListener('click', ()=>{
+hujanBunga(12);
+});
+function bukaUndangan(e){
+if(e){
+e.stopPropagation();
+}
 document.getElementById('cover').style.display = 'none';
 document.getElementById('isi').style.display = 'block';
-document.getElementById('home').scrollIntoView();
 window.scrollTo(0,0);
 document.getElementById('musik').play().catch(()=>{});
 initReveal();
+hujanBunga(20);
 }
 function toggleMusik(){
 let a = document.getElementById('musik');
@@ -807,7 +818,7 @@ el('s').textContent = String(ss).padStart(2,'0');
 function pilihHadir(v){
 document.getElementById('hadir').value = v;
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalMewah1') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuGradasi1') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -824,7 +835,7 @@ alert('Isi nama & ucapan ya');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalMewah1', JSON.stringify(tamu));
+localStorage.setItem('tamuGradasi1', JSON.stringify(tamu));
 tampil();
 alert('Makasih');
 }
