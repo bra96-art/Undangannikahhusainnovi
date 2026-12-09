@@ -32,19 +32,14 @@ background:linear-gradient(180deg,#ffd9ec,#cdeeff);
 background-color:#ffffff;
 background-image:url('bingkai.png');
 background-position:center;
-background-size:contain;
+background-size:100% 100%;
 background-repeat:no-repeat;
 border-radius:10px;
-padding:118px 46px 138px;
+padding:110px 44px 130px;
 text-align:center;
 max-width:420px;
 width:100%;
-aspect-ratio:523/740;
 box-shadow:0 22px 44px rgba(0,0,0,0.18);
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
 }
 .coverTitle{
 letter-spacing:4px;
@@ -109,23 +104,17 @@ transform:translateY(-2px) scale(1.02);
 background-color:#ffffff;
 background-image:url('bingkai.png');
 background-position:center;
-background-size:contain;
+background-size:100% 100%;
 background-repeat:no-repeat;
 max-width:480px;
 width:100%;
 margin:0 auto;
-padding:118px 48px 138px;
+padding:110px 46px 130px;
 text-align:center;
-min-height:660px;
-aspect-ratio:523/740;
 box-shadow:0 16px 36px rgba(0,0,0,0.14);
 opacity:0;
 transform:translateY(26px);
 transition:all 0.9s ease;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
 }
 .lembar.show{
 opacity:1;
@@ -577,7 +566,7 @@ transform:rotate(-1deg);
 <audio id="musik" loop></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinal1000') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalRevisi') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -651,7 +640,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg[id] = e.target.result;
 document.getElementById(id).src = e.target.result;
-localStorage.setItem('cfgFinal1000', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalRevisi', JSON.stringify(cfg));
 alert('Foto terpasang');
 };
 r.readAsDataURL(f);
@@ -664,7 +653,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinal1000', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalRevisi', JSON.stringify(cfg));
 alert('MP3 terpasang: ' + f.name);
 }
 function simpanAdmin(){
@@ -686,12 +675,12 @@ cfg.pembuka = document.getElementById('admPembuka').value.trim();
 cfg.penutup = document.getElementById('admPenutup').value.trim();
 cfg.tempat = document.getElementById('admTempat').value.trim();
 cfg.alamat = document.getElementById('admAlamat').value.trim();
-localStorage.setItem('cfgFinal1000', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalRevisi', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinal1000');
+localStorage.removeItem('cfgFinalRevisi');
 location.reload();
 }
 function bukaAdmin(){
@@ -739,7 +728,7 @@ el('s').textContent = String(ss).padStart(2,'0');
 function pilihHadir(v){
 document.getElementById('hadir').value = v;
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinal1000') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalRevisi') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -756,7 +745,7 @@ alert('Isi nama & ucapan ya');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinal1000', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalRevisi', JSON.stringify(tamu));
 tampil();
 alert('Makasih');
 }
