@@ -28,6 +28,7 @@ p{line-height:1.75;font-size:16px}
 .foto-arch img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
 .galeri img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:3px solid #e6d5b0}
+.galeri img:first-child{grid-column:span 2;height:200px}
 input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1.5px solid #d9c49a;border-radius:10px;font-size:15px;background:#fff}
 label{font-size:14px;color:#8a6d3b;font-weight:bold}
 .kartu{background:#fff8ec;border:1px solid #e6d5b0;border-radius:12px;padding:16px;margin:12px 0;text-align:left}
@@ -44,52 +45,41 @@ iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
 </style>
 </head>
 <body>
-
 <div class="cover" id="cover">
 <div style="font-size:28px">🌸🌺🌸</div>
 <div class="frame">
 <small style="letter-spacing:3px">THE WEDDING OF</small>
 <h1>Husain<br>&<br>Novi</h1>
 <p>Minggu, 20 Desember 2026</p>
-
-<!-- COVER AWAL : BUST BERDUA FRAME BUNGA OVAL -->
-<div class="foto-frame">
-  <img id="fotoCover" src="cover.jpg" alt="Cover">
-</div>
-<label>Upload Cover Awal</label>
+<div class="foto-frame"><img data-foto="cover" src="cover.jpg" alt="Cover"></div>
+<label>Upload Cover Awal - cuma buat cover</label>
 <input type="file" id="uploadCover" accept="image/*">
-
 <p style="margin-top:8px;font-size:14px">Kepada Yth.<br><b id="namaTamu">Bapak/Ibu/Saudara/i</b></p>
 <button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
 </div>
 </div>
-
 <div id="isi" style="display:none">
-
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
-
-<!-- HOME : FULL BADAN BERDUA FRAME BUNGA -->
-<div class="foto-frame">
-  <img id="fotoHome" src="home.jpg" alt="Home">
-</div>
-<label>Upload Home</label>
+<div class="foto-frame"><img data-foto="home" src="home.jpg" alt="Home"></div>
+<label>Upload Home - cuma buat home</label>
 <input type="file" id="uploadHome" accept="image/*">
-
 <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 <p style="margin-top:12px">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
 <p style="margin-top:14px">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:</p>
-<div class="foto-arch"><img id="fotoPria" src="pria.jpg" alt="Husain"></div>
+<div class="foto-arch"><img data-foto="pria" src="pria.jpg" alt="Husain"></div>
+<label>Upload Pria - cuma buat pria</label>
+<input type="file" id="uploadPria" accept="image/*">
 <p class="mempelai">Husain</p>
 <p>Putra dari Bapak ... & Ibu ...</p>
 <p style="font-size:28px;color:#c9a86a;margin:16px 0">&</p>
-<div class="foto-arch"><img id="fotoWanita" src="wanita.jpg" alt="Novi"></div>
+<div class="foto-arch"><img data-foto="wanita" src="wanita.jpg" alt="Novi"></div>
+<label>Upload Wanita - cuma buat wanita</label>
+<input type="file" id="uploadWanita" accept="image/*">
 <p class="mempelai">Novi</p>
 <p>Putri dari Bapak ... & Ibu ...</p>
 </div>
-
 <div class="jarak"><div class="baris">🌸 🌺 🌸</div><p>menuju hari bahagia...</p></div>
-
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
 <h2>Save The Date</h2>
@@ -98,9 +88,7 @@ iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
 <div class="ayat">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</div>
 <p><b>(QS. Ar-Rum: 21)</b></p>
 </div>
-
 <div class="jarak"><div class="baris">❤️ 🌸 ❤️</div><p>dua hati, satu tujuan...</p></div>
-
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
 <h2>🗓️ Waktu & Tempat</h2>
@@ -112,19 +100,15 @@ iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
 <iframe src="https://www.google.com/maps?q=Jakarta&output=embed"></iframe>
 <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Jakarta" target="_blank">📍 Buka di Google Maps</a>
 </div>
-
 <div class="jarak"><div class="baris">🌺 🌸 🌺</div><p>kenangan kami...</p></div>
-
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
 <h2>📸 Galeri Kami</h2>
-<div class="galeri">
-<img id="galeri1" src="cover.jpg"><img id="galeri2" src="pria.jpg"><img id="galeri3" src="wanita.jpg"><img id="galeri4" src="home.jpg"><img id="galeri5" src="penutup.jpg">
+<div class="galeri"><img data-foto="cover" src="cover.jpg"><img data-foto="pria" src="pria.jpg"><img data-foto="wanita" src="wanita.jpg"><img data-foto="home" src="home.jpg"><img data-foto="cincin" src="cincin.jpg"></div>
+<label>Upload Cincin / Galeri - cuma buat galeri cincin</label>
+<input type="file" id="uploadCincin" accept="image/*">
 </div>
-</div>
-
 <div class="jarak"><div class="baris">💌 🌸 💌</div><p>sampaikan doa terbaikmu...</p></div>
-
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
 <h2>💌 RSVP & Buku Tamu</h2>
@@ -134,55 +118,40 @@ iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
 <button class="btn" style="width:100%" onclick="kirim()">Kirim Ucapan 💌</button>
 <div id="list" style="margin-top:18px"></div>
 </div>
-
 <div class="jarak"><div class="baris">🌸 ❤️ 🌸</div><p>tanda kasih...</p></div>
-
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
 <h2>🎁 Tanda Kasih</h2>
 <div class="kartu"><b>Bank BCA</b><br>1234567890<br>a.n. Husain</div>
 <div class="kartu"><b>Bank BRI</b><br>0987654321<br>a.n. Novi</div>
-
-<!-- PENUTUP : SENDIRI -->
-<div class="foto-frame">
-  <img id="fotoPenutup" src="penutup.jpg" alt="Penutup">
-</div>
-<label>Upload Penutup</label>
+<div class="foto-frame"><img data-foto="penutup" src="penutup.jpg" alt="Penutup"></div>
+<label>Upload Penutup - cuma buat penutup</label>
 <input type="file" id="uploadPenutup" accept="image/*">
-
 <h2 style="margin-top:28px">Terima Kasih</h2>
 <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
 <p style="margin-top:16px">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
 <p style="margin-top:18px"><b>Kami yang berbahagia,</b><br>Keluarga Besar Husain & Novi 🌸</p>
 </div>
-
 </div>
-
 <button id="musikBtn" onclick="toggleMusik()">🎵</button>
 <audio id="musik" loop src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b4a419f.mp3"></audio>
-
 <script>
-// FOTO DIPISAH, GA NYAMBUNG
-let FOTO = {
-  cover: "cover.jpg",
-  home: "home.jpg",
-  penutup: "penutup.jpg"
-};
-
-function gantiFoto(inputId, imgId, kunci){
-  document.getElementById(inputId).addEventListener('change', function(e){
-    const file = e.target.files[0];
-    if(!file) return;
-    FOTO[kunci] = URL.createObjectURL(file);
-    document.getElementById(imgId).src = FOTO[kunci];
+let FOTO={cover:"cover.jpg",home:"home.jpg",pria:"pria.jpg",wanita:"wanita.jpg",penutup:"penutup.jpg",cincin:"cincin.jpg"};
+function gantiFoto(inputId,kunci){
+  document.getElementById(inputId).addEventListener('change',function(e){
+    const file=e.target.files[0]; if(!file)return;
+    FOTO[kunci]=URL.createObjectURL(file);
+    document.querySelectorAll('[data-foto="'+kunci+'"]').forEach(function(img){img.src=FOTO[kunci];});
   });
 }
-gantiFoto('uploadCover','fotoCover','cover');       // cuma cover
-gantiFoto('uploadHome','fotoHome','home');           // cuma home
-gantiFoto('uploadPenutup','fotoPenutup','penutup'); // cuma penutup
-
+gantiFoto('uploadCover','cover');
+gantiFoto('uploadHome','home');
+gantiFoto('uploadPria','pria');
+gantiFoto('uploadWanita','wanita');
+gantiFoto('uploadPenutup','penutup');
+gantiFoto('uploadCincin','cincin');
 const q=new URLSearchParams(location.search);
-if(q.get('to')) document.getElementById('namaTamu').textContent=q.get('to');
+if(q.get('to'))document.getElementById('namaTamu').textContent=q.get('to');
 function bukaUndangan(){document.getElementById('cover').style.display='none';document.getElementById('isi').style.display='block';window.scrollTo(0,0);document.getElementById('musik').play().catch(()=>{})}
 function toggleMusik(){let a=document.getElementById('musik');a.paused?a.play():a.pause()}
 const target=new Date('2026-12-20T08:00:00+07:00').getTime();
@@ -194,4 +163,4 @@ tampil();
 setInterval(()=>{let k=document.createElement('div');k.className='kelopak';k.textContent=['🌸','🌺','🌷'][Math.floor(Math.random()*3)];k.style.left=Math.random()*100+'vw';k.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(k);setTimeout(()=>k.remove(),11000);let h=document.createElement('div');h.className='hati';h.textContent='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),12000)},600);
 </script>
 </body>
- </html>
+</html>
