@@ -21,19 +21,24 @@ color:#334155;
 overflow-x:hidden;
 }
 .cover{
-min-height:100vh;
+min-height:100dvh;
 display:flex;
 align-items:center;
 justify-content:center;
-padding:20px;
+padding:0;
 }
 .coverBox{
 background:#ffffff;
-border-radius:22px;
+border-radius:0;
 padding:52px 34px;
 text-align:center;
-max-width:420px;
+max-width:480px;
 width:100%;
+min-height:100dvh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
 box-shadow:0 16px 36px rgba(47,93,125,0.14);
 border:1.5px solid #b8d4e8;
 outline:1px solid #c9a86a;
@@ -118,20 +123,23 @@ text-decoration:none;
 .lembar{
 background:#ffffff;
 max-width:480px;
-width:94%;
+width:100%;
 margin:0 auto;
-padding:56px 36px;
+padding:56px 36px 110px;
 text-align:center;
 box-shadow:0 12px 28px rgba(51,65,85,0.10);
 opacity:0;
 transition:transform 0.7s ease,opacity 0.7s ease;
 will-change:transform,opacity;
 position:relative;
-border-radius:22px;
+border-radius:0;
 border:1.5px solid #b8d4e8;
 outline:1px solid #c9a86a;
 outline-offset:-12px;
 overflow:hidden;
+}
+#home{
+min-height:100dvh;
 }
 .lembar.slide-left{
 transform:translateX(-56px);
@@ -381,16 +389,16 @@ border:1px solid rgba(255,255,255,0.55) !important;
 }
 #navBawah{
 position:fixed;
-bottom:10px;
-left:0;
-right:0;
-margin:0 auto;
-width:calc(94% - 36px);
-max-width:444px;
-height:52px;
+bottom:16px;
+left:20px;
+right:20px;
+margin:0;
+width:auto;
+max-width:none;
+height:58px;
 background:#ffffff;
-border-radius:16px;
-padding:4px;
+border-radius:20px;
+padding:6px 8px;
 display:none;
 align-items:stretch;
 z-index:999;
@@ -435,10 +443,10 @@ transform:scale(0.94);
 }
 #musikBtn{
 position:fixed;
-bottom:76px;
-right:calc(3% + 18px);
-width:48px;
-height:48px;
+bottom:92px;
+right:20px;
+width:44px;
+height:44px;
 border-radius:50%;
 background:linear-gradient(135deg,#2f5d7d,#5aa8d8);
 color:#ffffff;
@@ -451,10 +459,10 @@ box-shadow:0 8px 18px rgba(51,65,85,0.18);
 }
 #adminBtn{
 position:fixed;
-bottom:76px;
-left:calc(3% + 18px);
-width:46px;
-height:46px;
+bottom:92px;
+left:20px;
+width:44px;
+height:44px;
 border-radius:50%;
 background:#1e293b;
 color:#ffffff;
@@ -545,7 +553,7 @@ background:#ffffff;
 <div class="jarak"></div>
 <div class="lembar reveal" id="couple">
 <p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
-<p class="sambutan" id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami bermaksud mengundang teman, sahabat, dan saudara untuk hadir di acara pernikahan kami:</p>
+<p class="sambutan" id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa'ala, kami bermaksud mengundang teman, sahabat, dan saudara untuk hadir di acara pernikahan kami:</p>
 <img id="fotoWanita" class="arch" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop">
 <h2 class="namaMempelai" id="namaWanitaFull" style="color:#c2708f">Novi Dewi Lestari, S.E.</h2>
 <p id="ortuWanita">Putri dari Bapak Bambang Lestari & Ibu Dewi Lestari</p>
@@ -1064,33 +1072,5 @@ e.target.classList.remove('show');
 list.forEach(el=>o.observe(el));
 }
 </script>
- <style>
-.bottom-nav, .bottom-navigation, .nav-bottom, #bottomNav, .navbar, .navigation {
-  left: 35px !important;
-  right: 35px !important;
-  width: auto !important;
-  bottom: 14px !important;
-  padding: 2px 2px !important;
-}
-.music-btn, .music-button, #musicBtn, .btn-music, #btnMusic, .music {
-  right: 56px !important;
-  bottom: 92px !important;
-  width: 48px !important;
-  height: 48px !important;
-}
-</style>
- <style>
-#navBawah{
-  width: calc(100% - 70px) !important;
-  max-width: 420px !important;
-  height: 46px !important;
-  bottom: 20px !important;
-  padding: 2px !important;
-  border-radius: 14px !important;
-}
-  #navBawah > *:first-child{ margin-left: -8px !important; }
-.btn-music, #btnMusic, .music, .music-btn{ right: 56px !important; }
-.btn-music, #btnMusic, .music, .music-btn{ transform: translateX(-34px) !important; animation: none !important; }
- </style>
 </body>
  </html>
