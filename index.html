@@ -6,14 +6,12 @@
 <title>Undangan Raka & Sinta - 20 Desember 2026</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Georgia,'Times New Roman',serif;background:#dff3ff;color:#3a2e1a;overflow-x:hidden}
-.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(180deg,#bfe8ff,#fffdf7 70%);padding:24px;position:relative}
+body{font-family:Georgia,serif;background:#dff3ff;color:#3a2e1a;overflow-x:hidden}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(180deg,#bfe8ff,#fffdf7 70%);padding:24px}
 .cover .frame{border:3px solid #c9a86a;outline:1px solid #e6d5b0;outline-offset:6px;border-radius:16px;padding:38px 22px;background:rgba(255,253,247,.92);max-width:420px;width:100%}
-.cover h1{font-size:44px;color:#8a6d3b;margin:12px 0;line-height:1.1}
-.cover small{letter-spacing:3px;text-transform:uppercase;color:#9a7b4f}
+.cover h1{font-size:44px;color:#8a6d3b;margin:12px 0}
 .btn{display:inline-block;background:linear-gradient(#d4af37,#b8963e);color:#fff;border:none;padding:15px 32px;border-radius:30px;font-size:16px;cursor:pointer;margin-top:22px;box-shadow:0 8px 20px rgba(0,0,0,.18);text-decoration:none}
-.btn2{background:#fff;color:#8a6d3b;border:2px solid #c9a86a}
-.lembar{background:#fffdf7;max-width:480px;margin:28px auto;padding:56px 26px 74px;border:6px double #c9a86a;border-radius:14px;text-align:center;position:relative;box-shadow:0 14px 36px rgba(0,0,0,.14)}
+.lembar{background:#fffdf7;max-width:480px;margin:0 auto;padding:56px 26px 74px;border:6px double #c9a86a;border-radius:14px;text-align:center;position:relative;box-shadow:0 14px 36px rgba(0,0,0,.14)}
 .bungaPojok{position:absolute;font-size:36px;line-height:1;z-index:2}
 .tl{top:8px;left:10px}.tr{top:8px;right:10px;transform:scaleX(-1)}.bl{bottom:8px;left:10px;transform:scaleY(-1)}.br{bottom:8px;right:10px;transform:scale(-1,-1)}
 h2{color:#8a6d3b;font-size:30px;margin:14px 0 10px}
@@ -24,7 +22,6 @@ p{line-height:1.75;font-size:16px}
 .count{display:flex;gap:10px;justify-content:center;margin:20px 0;flex-wrap:wrap}
 .count div{background:#8a6d3b;color:#fff;border-radius:12px;padding:14px 10px;min-width:68px}
 .count b{font-size:24px;display:block}
-.count span{font-size:12px;opacity:.9}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
 .galeri img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:3px solid #e6d5b0}
 input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1.5px solid #d9c49a;border-radius:10px;font-size:15px;background:#fff}
@@ -33,23 +30,28 @@ input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1.5px solid #d
 .hati{position:fixed;bottom:-30px;font-size:20px;pointer-events:none;animation:naik linear forwards;z-index:999}
 @keyframes jatuh{to{transform:translateY(112vh) rotate(360deg)}}
 @keyframes naik{to{transform:translateY(-112vh) rotate(360deg)}}
-#musikBtn{position:fixed;bottom:18px;right:18px;width:52px;height:52px;border-radius:50%;background:#c9a86a;color:#fff;border:none;font-size:22px;z-index:1000;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.jarak{height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;background:transparent}
+.jarak .baris{font-size:28px;letter-spacing:8px;animation:goyang 2.5s ease-in-out infinite}
+.jarak p{font-size:14px;color:#8a6d3b;margin-top:8px;font-style:italic}
+@keyframes goyang{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.jatuhLokal{position:absolute;top:-20px;font-size:22px;animation:jatuhLokal 5s linear infinite}
+.naikLokal{position:absolute;bottom:-20px;font-size:18px;animation:naikLokal 6s linear infinite}
+@keyframes jatuhLokal{to{transform:translateY(220px) rotate(360deg)}}
+@keyframes naikLokal{to{transform:translateY(-220px) rotate(360deg)}}
+#musikBtn{position:fixed;bottom:18px;right:18px;width:52px;height:52px;border-radius:50%;background:#c9a86a;color:#fff;border:none;font-size:22px;z-index:1000}
 iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
-.divider{font-size:24px;color:#c9a86a;margin:8px 0}
 </style>
 </head>
 <body>
-
 <div class="cover" id="cover">
 <div style="font-size:28px">🌸🌺🌸</div>
 <div class="frame">
-<small>The Wedding Of</small>
+<small style="letter-spacing:3px">THE WEDDING OF</small>
 <h1>Raka<br>&<br>Sinta</h1>
 <p>Minggu, 20 Desember 2026</p>
 <p style="margin-top:8px;font-size:14px">Kepada Yth.<br><b id="namaTamu">Bapak/Ibu/Saudara/i</b></p>
 <button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
 </div>
-<p style="margin-top:18px;font-size:13px;opacity:.8">🌸 Raka & Sinta 🌸</p>
 </div>
 
 <div id="isi" style="display:none">
@@ -59,41 +61,33 @@ iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
 <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 <p style="margin-top:12px">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
 <p style="margin-top:14px">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:</p>
-<div class="divider">❦</div>
-<p class="mempelai">Raka</p>
-<p>Raka Aditya Pratama, S.T.</p>
-<p>Putra dari Bapak H. ... & Ibu Hj. ...</p>
+<p class="mempelai">Raka</p><p>Raka Aditya Pratama, S.T.</p><p>Putra dari Bapak H. ... & Ibu Hj. ...</p>
 <p style="font-size:28px;color:#c9a86a;margin:16px 0">&</p>
-<p class="mempelai">Sinta</p>
-<p>Sinta Dewi Lestari, S.E.</p>
-<p>Putri dari Bapak H. ... & Ibu Hj. ...</p>
+<p class="mempelai">Sinta</p><p>Sinta Dewi Lestari, S.E.</p><p>Putri dari Bapak H. ... & Ibu Hj. ...</p>
 </div>
+
+<div class="jarak"><span class="jatuhLokal" style="left:15%">🌸</span><span class="jatuhLokal" style="left:45%;animation-delay:1s">🌺</span><span class="jatuhLokal" style="left:75%;animation-delay:2s">🌸</span><span class="naikLokal" style="left:30%">❤️</span><span class="naikLokal" style="left:65%;animation-delay:1.5s">❤️</span><div class="baris">🌸 🌺 🌸</div><p>menuju hari bahagia...</p></div>
 
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
-<h2>Save The Date</h2>
-<p>Minggu, 20 Desember 2026</p>
-<div class="count">
-<div><b id="d">00</b><span>Hari</span></div>
-<div><b id="h">00</b><span>Jam</span></div>
-<div><b id="m">00</b><span>Menit</span></div>
-<div><b id="s">00</b><span>Detik</span></div>
-</div>
-<div class="ayat">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir."</div>
+<h2>Save The Date</h2><p>Minggu, 20 Desember 2026</p>
+<div class="count"><div><b id="d">00</b><span>Hari</span></div><div><b id="h">00</b><span>Jam</span></div><div><b id="m">00</b><span>Menit</span></div><div><b id="s">00</b><span>Detik</span></div></div>
+<div class="ayat">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</div>
 <p><b>(QS. Ar-Rum: 21)</b></p>
 </div>
 
+<div class="jarak"><span class="jatuhLokal" style="left:20%">🌸</span><span class="jatuhLokal" style="left:55%;animation-delay:1.2s">🌺</span><span class="jatuhLokal" style="left:80%;animation-delay:2.2s">🌷</span><span class="naikLokal" style="left:40%">❤️</span><span class="naikLokal" style="left:70%;animation-delay:1s">❤️</span><div class="baris">❤️ 🌸 ❤️</div><p>dua hati, satu tujuan...</p></div>
+
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
-<h2>🗓️ Waktu & Tempat</h2>
-<h3>Akad Nikah</h3>
-<p>Minggu, 20 Desember 2026<br>Pukul 08.00 - 10.00 WIB</p>
-<h3 style="margin-top:20px">Resepsi</h3>
-<p>Minggu, 20 Desember 2026<br>Pukul 11.00 - Selesai WIB</p>
-<p style="margin-top:14px"><b>Gedung Serbaguna</b><br>Jl. Merdeka No. 123<br>Jakarta, Indonesia</p>
+<h2>🗓️ Waktu & Tempat</h2><h3>Akad Nikah</h3><p>Minggu, 20 Desember 2026<br>Pukul 08.00 - 10.00 WIB</p>
+<h3 style="margin-top:20px">Resepsi</h3><p>Minggu, 20 Desember 2026<br>Pukul 11.00 - Selesai WIB</p>
+<p style="margin-top:14px"><b>Gedung Serbaguna</b><br>Jl. Merdeka No. 123, Jakarta</p>
 <iframe src="https://www.google.com/maps?q=Jakarta&output=embed"></iframe>
 <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Jakarta" target="_blank">📍 Buka di Google Maps</a>
 </div>
+
+<div class="jarak"><span class="jatuhLokal" style="left:25%">🌸</span><span class="jatuhLokal" style="left:60%;animation-delay:1s">🌺</span><span class="naikLokal" style="left:35%">❤️</span><span class="naikLokal" style="left:75%;animation-delay:2s">❤️</span><div class="baris">🌺 🌸 🌺</div><p>kenangan kami...</p></div>
 
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
@@ -104,91 +98,48 @@ iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
 <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&auto=format&fit=crop">
 <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop">
 </div>
-<p>🌸 Kenangan indah kami 🌸</p>
 </div>
+
+<div class="jarak"><span class="jatuhLokal" style="left:15%">🌸</span><span class="jatuhLokal" style="left:50%;animation-delay:1.4s">🌸</span><span class="naikLokal" style="left:45%">❤️</span><span class="naikLokal" style="left:80%;animation-delay:1s">❤️</span><div class="baris">💌 🌸 💌</div><p>sampaikan doa terbaikmu...</p></div>
 
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
 <h2>💌 RSVP & Buku Tamu</h2>
-<p>Konfirmasi kehadiran & kirim ucapan untuk kedua mempelai</p>
 <input id="nama" placeholder="Nama kamu">
-<select id="hadir">
-<option value="">Pilih kehadiran</option>
-<option>Hadir, InsyaAllah</option>
-<option>Berhalangan</option>
-</select>
-<textarea id="ucapan" rows="3" placeholder="Tulis ucapan & doa untuk Raka & Sinta..."></textarea>
+<select id="hadir"><option value="">Pilih kehadiran</option><option>Hadir, InsyaAllah</option><option>Berhalangan</option></select>
+<textarea id="ucapan" rows="3" placeholder="Tulis ucapan & doa..."></textarea>
 <button class="btn" style="width:100%" onclick="kirim()">Kirim Ucapan 💌</button>
 <div id="list" style="margin-top:18px"></div>
 </div>
 
+<div class="jarak"><span class="jatuhLokal" style="left:30%">🌸</span><span class="jatuhLokal" style="left:65%;animation-delay:1s">🌺</span><span class="naikLokal" style="left:50%">❤️</span><div class="baris">🌸 ❤️ 🌸</div><p>tanda kasih...</p></div>
+
 <div class="lembar">
 <span class="bungaPojok tl">🌸🌺</span><span class="bungaPojok tr">🌸🌺</span><span class="bungaPojok bl">🌸🌺</span><span class="bungaPojok br">🌸🌺</span>
 <h2>🎁 Tanda Kasih</h2>
-<p>Doa restu Anda merupakan hadiah terindah bagi kami. Namun jika berkenan memberi tanda kasih, dapat melalui:</p>
 <div class="kartu"><b>Bank BCA</b><br>1234567890<br>a.n. Raka Aditya</div>
 <div class="kartu"><b>Bank BRI</b><br>0987654321<br>a.n. Sinta Dewi</div>
 <h2 style="margin-top:28px">Terima Kasih</h2>
-<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
+<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
 <p style="margin-top:16px">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
 <p style="margin-top:18px"><b>Kami yang berbahagia,</b><br>Keluarga Besar Raka & Sinta 🌸</p>
 </div>
 
 </div>
-
 <button id="musikBtn" onclick="toggleMusik()">🎵</button>
 <audio id="musik" loop src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b4a419f.mp3"></audio>
-
 <script>
 const q=new URLSearchParams(location.search);
 if(q.get('to')) document.getElementById('namaTamu').textContent=q.get('to');
-if(q.get('nama')) document.getElementById('namaTamu').textContent=q.get('nama');
-let dibuka=false;
-function bukaUndangan(){
-document.getElementById('cover').style.display='none';
-document.getElementById('isi').style.display='block';
-window.scrollTo(0,0);
-dibuka=true;
-document.getElementById('musik').play().catch(()=>{});
-}
-function toggleMusik(){
-let a=document.getElementById('musik');
-if(a.paused){a.play()}else{a.pause()}
-}
+function bukaUndangan(){document.getElementById('cover').style.display='none';document.getElementById('isi').style.display='block';window.scrollTo(0,0);document.getElementById('musik').play().catch(()=>{})}
+function toggleMusik(){let a=document.getElementById('musik');a.paused?a.play():a.pause()}
 const target=new Date('2026-12-20T08:00:00+07:00').getTime();
-setInterval(()=>{
-let selisih=target-Date.now(); if(selisih<0) selisih=0;
-let d=Math.floor(selisih/86400000);
-let h=Math.floor(selisih/3600000)%24;
-let m=Math.floor(selisih/60000)%60;
-let s=Math.floor(selisih/1000)%60;
-let el=id=>document.getElementById(id);
-if(el('d')){el('d').textContent=String(d).padStart(2,'0');el('h').textContent=String(h).padStart(2,'0');el('m').textContent=String(m).padStart(2,'0');el('s').textContent=String(s).padStart(2,'0')}
-},1000);
+setInterval(()=>{let s=target-Date.now();if(s<0)s=0;let d=Math.floor(s/86400000),h=Math.floor(s/3600000)%24,m=Math.floor(s/60000)%60,ss=Math.floor(s/1000)%60;let el=i=>document.getElementById(i);if(el('d')){el('d').textContent=String(d).padStart(2,'0');el('h').textContent=String(h).padStart(2,'0');el('m').textContent=String(m).padStart(2,'0');el('s').textContent=String(ss).padStart(2,'0')}},1000);
 let tamu=JSON.parse(localStorage.getItem('tamuRakaSinta')||'[]');
-function tampil(){
-let html='';
-tamu.slice().reverse().forEach(t=>{
-html+=`<div class="kartu"><b>${t.nama}</b> - ${t.hadir}<br>${t.ucapan}<br><small>${t.waktu}</small></div>`;
-});
-document.getElementById('list').innerHTML=html||'<p>Belum ada ucapan, jadilah yang pertama 💌</p>';
-}
-function kirim(){
-let n=document.getElementById('nama').value.trim();
-let h=document.getElementById('hadir').value;
-let u=document.getElementById('ucapan').value.trim();
-if(!n||!h||!u){alert('Lengkapi nama, kehadiran, dan ucapan ya bro');return}
-tamu.push({nama:n,hadir:h,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuRakaSinta',JSON.stringify(tamu));
+function tampil(){let html='';tamu.slice().reverse().forEach(t=>{html+=`<div class="kartu"><b>${t.nama}</b> - ${t.hadir}<br>${t.ucapan}<br><small>${t.waktu}</small></div>`});document.getElementById('list').innerHTML=html||'<p>Belum ada ucapan 💌</p>'}
+function kirim(){let n=document.getElementById('nama').value.trim(),h=document.getElementById('hadir').value,u=document.getElementById('ucapan').value.trim();if(!n||!h||!u){alert('Lengkapi ya bro');return}tamu.push({nama:n,hadir:h,ucapan:u,waktu:new Date().toLocaleString('id-ID')});localStorage.setItem('tamuRakaSinta',JSON.stringify(tamu));tampil();alert('Makasih bro 💌')}
 tampil();
-document.getElementById('ucapan').value='';
-alert('Makasih bro, ucapan terkirim 💌');
-}
-tampil();
-setInterval(()=>{
-let k=document.createElement('div');k.className='kelopak';k.textContent=['🌸','🌺','🌷'][Math.floor(Math.random()*3)];k.style.left=Math.random()*100+'vw';k.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(k);setTimeout(()=>k.remove(),11000);
-let h=document.createElement('div');h.className='hati';h.textContent='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),12000);
-},600);
+setInterval(()=>{let k=document.createElement('div');k.className='kelopak';k.textContent=['🌸','🌺','🌷'][Math.floor(Math.random()*3)];k.style.left=Math.random()*100+'vw';k.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(k);setTimeout(()=>k.remove(),11000);let h=document.createElement('div');h.className='hati';h.textContent='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),12000)},600);
 </script>
 </body>
-  </html>
+</html>
