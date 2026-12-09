@@ -369,16 +369,22 @@ font-size:17px;
 font-weight:600;
 font-style:italic;
 }
-#penutup{
-padding:64px 36px;
-text-align:center;
+.coverPenutup{
+background:linear-gradient(160deg,#2f5d7d 0%,#5aa8d8 45%,#8ec9e8 70%,#e8a0bf 100%) !important;
+border:1.5px solid #c9a86a !important;
+outline:1px solid #ffffff !important;
+padding:84px 36px !important;
+text-align:center !important;
+}
+.coverPenutup:before{
+border:1px solid rgba(255,255,255,0.55) !important;
 }
 #navBawah{
 position:fixed;
 bottom:10px;
-left:10px;
-right:10px;
-margin:0 auto;
+left:50%;
+transform:translateX(-50%);
+width:94%;
 max-width:480px;
 background:#ffffff;
 border-radius:20px;
@@ -403,6 +409,8 @@ justify-content:center;
 font-size:22px;
 color:#2f5d7d;
 cursor:pointer;
+padding:0;
+margin:0;
 transition:transform 0.2s ease,background 0.2s ease;
 }
 #navBawah button:active{
@@ -618,8 +626,13 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <p class="arab" id="barakArab">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
 <p class="ayatTerjemah" id="barakArti">"Semoga Allah memberkahimu dan mengumpulkan kalian berdua dalam kebaikan."</p>
 <p class="arab">وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
-<p style="margin-top:18px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#64748b">Kami yang berbahagia</p>
-<h2 id="namaPenutup" style="color:#2f5d7d;font-size:32px;margin-top:6px">Husain & Novi</h2>
+</div>
+<div class="jarak"></div>
+<div class="lembar reveal coverPenutup" id="coverPenutup">
+<p style="letter-spacing:4px;font-size:12px;color:#ffffff;font-family:'Cormorant Garamond',serif;font-weight:700;opacity:0.9">KAMI YANG BERBAHAGIA</p>
+<p class="script" style="font-size:52px;color:#ffffff;margin:14px 0;line-height:1.2">Husain & Novi</p>
+<div style="width:60px;height:2px;background:#c9a86a;margin:16px auto;border-radius:2px"></div>
+<p style="color:#ffffff;font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;opacity:0.95">20 . 12 . 2026</p>
 </div>
 </div>
 <div id="adminModal">
@@ -705,7 +718,7 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <audio id="musik" loop preload="none"></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalIcon') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalMepet') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -767,7 +780,6 @@ if(cfg.namaPria && cfg.namaWanita){
 let a = cfg.namaPria.split(' ')[0];
 let b = cfg.namaWanita.split(' ')[0];
 document.getElementById('judulCover').textContent = a + ' & ' + b;
-document.getElementById('namaPenutup').textContent = a + ' & ' + b;
 document.getElementById('namaHome').textContent = a + ' & ' + b;
 }
 let tamu = q.get('to') || q.get('nama') || 'Tamu Undangan';
@@ -816,7 +828,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -833,7 +845,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -847,7 +859,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -860,7 +872,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -891,12 +903,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalIcon');
+localStorage.removeItem('cfgFinalMepet');
 location.reload();
 }
 function bukaAdmin(){
@@ -982,7 +994,10 @@ if(el('d')){
 el('d').textContent = String(d).padStart(2,'0');
 el('h').textContent = String(h).padStart(2,'0');
 el('m').textContent = String(m).padStart(2,'0');
-el('s').textContent = String(ss).padStart(2,'0');
+let sEl = el('s');
+if(sEl){
+sEl.textContent = String(ss).padStart(2,'0');
+}
 }
 },1000);
 function pilihHadir(v, btn){
@@ -990,7 +1005,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalIcon') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalMepet') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -1008,7 +1023,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalIcon', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalMepet', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
@@ -1033,4 +1048,4 @@ list.forEach(el=>o.observe(el));
 }
 </script>
 </body>
-                                      </html>
+  </html>
