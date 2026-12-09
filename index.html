@@ -33,14 +33,18 @@ background:#000000 url('bg.gif') center/cover no-repeat;
 background-color:rgba(255,255,255,0.94);
 background-image:url('bingkai.png');
 background-position:center;
-background-size:contain;
+background-size:100% 100%;
 background-repeat:no-repeat;
 border-radius:10px;
-padding:86px 38px 100px;
+padding:110px 46px 120px;
 text-align:center;
 max-width:420px;
 width:100%;
 box-shadow:0 22px 44px rgba(0,0,0,0.35);
+position:relative;
+z-index:2;
+}
+.coverBox > *{
 position:relative;
 z-index:2;
 }
@@ -108,17 +112,22 @@ transform:translateY(-2px) scale(1.02);
 background-color:#ffffff;
 background-image:url('bingkai.png');
 background-position:center;
-background-size:contain;
+background-size:100% 100%;
 background-repeat:no-repeat;
 max-width:480px;
 width:100%;
 margin:0 auto;
-padding:86px 40px 104px;
+padding:110px 46px 120px;
 text-align:center;
 box-shadow:0 16px 36px rgba(0,0,0,0.14);
 opacity:0;
 transform:translateY(26px);
 transition:all 0.9s ease;
+position:relative;
+}
+.lembar > *{
+position:relative;
+z-index:2;
 }
 .lembar.show{
 opacity:1;
@@ -597,7 +606,7 @@ a.n. <span id="rekDanaNama">Raka & Sinta</span><br>
 <audio id="musik" loop></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalMawar2') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalMawar3') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -677,7 +686,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg[id] = e.target.result;
 document.getElementById(id).src = e.target.result;
-localStorage.setItem('cfgFinalMawar2', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMawar3', JSON.stringify(cfg));
 alert('Foto terpasang');
 };
 r.readAsDataURL(f);
@@ -690,7 +699,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalMawar2', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMawar3', JSON.stringify(cfg));
 alert('MP3 terpasang: ' + f.name);
 }
 function simpanAdmin(){
@@ -715,12 +724,12 @@ cfg.alamat = document.getElementById('admAlamat').value.trim();
 cfg.bca = document.getElementById('admBca').value.trim();
 cfg.bri = document.getElementById('admBri').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
-localStorage.setItem('cfgFinalMawar2', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalMawar3', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalMawar2');
+localStorage.removeItem('cfgFinalMawar3');
 location.reload();
 }
 function bukaAdmin(){
@@ -773,7 +782,7 @@ el('s').textContent = String(ss).padStart(2,'0');
 function pilihHadir(v){
 document.getElementById('hadir').value = v;
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalMawar2') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalMawar3') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -790,7 +799,7 @@ alert('Isi nama & ucapan ya');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalMawar2', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalMawar3', JSON.stringify(tamu));
 tampil();
 alert('Makasih');
 }
@@ -807,4 +816,4 @@ document.querySelectorAll('.reveal').forEach(el=>o.observe(el));
 }
 </script>
 </body>
-  </html>
+</html>
