@@ -384,45 +384,57 @@ position:fixed;
 bottom:10px;
 left:50%;
 transform:translateX(-50%);
-width:94%;
-max-width:480px;
+width:calc(94% - 24px);
+max-width:456px;
+height:52px;
 background:#ffffff;
-border-radius:20px;
-padding:6px;
+border-radius:16px;
+padding:4px;
 display:none;
-gap:4px;
+align-items:stretch;
 z-index:999;
-box-shadow:0 10px 22px rgba(51,65,85,0.16);
-border:1px solid rgba(201,168,106,0.35);
+box-shadow:0 8px 20px rgba(51,65,85,0.14);
+border:1px solid #b8d4e8;
 box-sizing:border-box;
 }
 #navBawah button{
 flex:1 1 0;
 min-width:0;
-height:48px;
+height:100%;
 background:transparent;
 border:none;
-border-radius:14px;
+border-radius:10px;
 display:flex;
 align-items:center;
 justify-content:center;
-font-size:22px;
+font-size:20px;
+line-height:1;
 color:#2f5d7d;
 cursor:pointer;
 padding:0;
 margin:0;
-transition:transform 0.2s ease,background 0.2s ease;
+position:relative;
 }
-#navBawah button:active{
-transform:scale(0.92);
+#navBawah button + button:before{
+content:'';
+position:absolute;
+left:0;
+top:10px;
+bottom:10px;
+width:1px;
+background:#dbeafe;
 }
 #navBawah button.active{
-background:linear-gradient(135deg,#2f5d7d,#5aa8d8);
-color:#ffffff;
+background:#eaf2f8;
+color:#2f5d7d;
+box-shadow:inset 0 0 0 1px #b8d4e8;
+}
+#navBawah button:active{
+transform:scale(0.94);
 }
 #musikBtn{
 position:fixed;
-bottom:80px;
+bottom:76px;
 right:14px;
 width:48px;
 height:48px;
@@ -437,7 +449,7 @@ display:none;
 }
 #adminBtn{
 position:fixed;
-bottom:80px;
+bottom:76px;
 left:14px;
 width:46px;
 height:46px;
@@ -718,7 +730,7 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <audio id="musik" loop preload="none"></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalMepet') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalPresisi') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -828,7 +840,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalPresisi', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -845,7 +857,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalPresisi', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -859,7 +871,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalPresisi', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -872,7 +884,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalPresisi', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -903,12 +915,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgFinalMepet', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalPresisi', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalMepet');
+localStorage.removeItem('cfgFinalPresisi');
 location.reload();
 }
 function bukaAdmin(){
@@ -1005,7 +1017,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalMepet') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalPresisi') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -1023,7 +1035,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalMepet', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalPresisi', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
