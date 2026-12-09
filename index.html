@@ -385,8 +385,8 @@ bottom:10px;
 left:0;
 right:0;
 margin:0 auto;
-width:94%;
-max-width:480px;
+width:calc(94% - 36px);
+max-width:444px;
 height:52px;
 background:#ffffff;
 border-radius:16px;
@@ -735,7 +735,7 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <audio id="musik" loop preload="none"></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinallUngu') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinallOren') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -845,7 +845,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinallUngu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinallOren', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -862,7 +862,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgFinallUngu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinallOren', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -876,7 +876,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgFinallUngu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinallOren', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -889,7 +889,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinallUngu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinallOren', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -920,12 +920,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgFinallUngu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinallOren', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinallUngu');
+localStorage.removeItem('cfgFinallOren');
 location.reload();
 }
 function bukaAdmin(){
@@ -1022,7 +1022,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinallUngu') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinallOren') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -1040,7 +1040,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinallUngu', JSON.stringify(tamu));
+localStorage.setItem('tamuFinallOren', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
@@ -1065,4 +1065,4 @@ list.forEach(el=>o.observe(el));
 }
 </script>
 </body>
-  </html>
+                                                 </html>
