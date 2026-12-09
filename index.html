@@ -137,21 +137,9 @@ iframe{width:100%;height:260px;border:0;border-radius:12px;margin:14px 0}
 <audio id="musik" loop src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b4a419f.mp3"></audio>
 <script>
 let FOTO={cover:"cover.jpg",home:"home.jpg",pria:"pria.jpg",wanita:"wanita.jpg",penutup:"penutup.jpg",cincin:"cincin.jpg"};
-function gantiFoto(inputId,kunci){
-  document.getElementById(inputId).addEventListener('change',function(e){
-    const file=e.target.files[0]; if(!file)return;
-    FOTO[kunci]=URL.createObjectURL(file);
-    document.querySelectorAll('[data-foto="'+kunci+'"]').forEach(function(img){img.src=FOTO[kunci];});
-  });
-}
-gantiFoto('uploadCover','cover');
-gantiFoto('uploadHome','home');
-gantiFoto('uploadPria','pria');
-gantiFoto('uploadWanita','wanita');
-gantiFoto('uploadPenutup','penutup');
-gantiFoto('uploadCincin','cincin');
-const q=new URLSearchParams(location.search);
-if(q.get('to'))document.getElementById('namaTamu').textContent=q.get('to');
+function gantiFoto(inputId,kunci){document.getElementById(inputId).addEventListener('change',function(e){const file=e.target.files[0];if(!file)return;FOTO[kunci]=URL.createObjectURL(file);document.querySelectorAll('[data-foto="'+kunci+'"]').forEach(function(img){img.src=FOTO[kunci];});});}
+gantiFoto('uploadCover','cover');gantiFoto('uploadHome','home');gantiFoto('uploadPria','pria');gantiFoto('uploadWanita','wanita');gantiFoto('uploadPenutup','penutup');gantiFoto('uploadCincin','cincin');
+const q=new URLSearchParams(location.search);if(q.get('to'))document.getElementById('namaTamu').textContent=q.get('to');
 function bukaUndangan(){document.getElementById('cover').style.display='none';document.getElementById('isi').style.display='block';window.scrollTo(0,0);document.getElementById('musik').play().catch(()=>{})}
 function toggleMusik(){let a=document.getElementById('musik');a.paused?a.play():a.pause()}
 const target=new Date('2026-12-20T08:00:00+07:00').getTime();
@@ -163,4 +151,4 @@ tampil();
 setInterval(()=>{let k=document.createElement('div');k.className='kelopak';k.textContent=['🌸','🌺','🌷'][Math.floor(Math.random()*3)];k.style.left=Math.random()*100+'vw';k.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(k);setTimeout(()=>k.remove(),11000);let h=document.createElement('div');h.className='hati';h.textContent='❤️';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),12000)},600);
 </script>
 </body>
-</html>
+                                                   </html>
