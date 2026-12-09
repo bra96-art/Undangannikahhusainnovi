@@ -16,7 +16,7 @@ scroll-behavior:smooth;
 }
 body{
 font-family:'Jost',sans-serif;
-background:#ffffff;
+background:#ffeef6 url('bg.gif') center/cover fixed no-repeat;
 color:#4a5a6a;
 overflow-x:hidden;
 }
@@ -30,21 +30,15 @@ position:relative;
 background:#000000 url('bg.gif') center/cover no-repeat;
 }
 .coverBox{
-background-color:rgba(255,255,255,0.94);
-background-image:url('bingkai.png');
-background-position:center;
-background-size:100% 100%;
-background-repeat:no-repeat;
-border-radius:10px;
-padding:110px 46px 120px;
+background-color:rgba(255,255,255,0.95);
+border:3px double #ff8fb8;
+outline:6px solid rgba(255,182,217,0.35);
+border-radius:24px;
+padding:36px 26px 42px;
 text-align:center;
 max-width:420px;
 width:100%;
 box-shadow:0 22px 44px rgba(0,0,0,0.35);
-position:relative;
-z-index:2;
-}
-.coverBox > *{
 position:relative;
 z-index:2;
 }
@@ -109,25 +103,20 @@ text-decoration:none;
 transform:translateY(-2px) scale(1.02);
 }
 .lembar{
-background-color:#ffffff;
-background-image:url('bingkai.png');
-background-position:center;
-background-size:100% 100%;
-background-repeat:no-repeat;
+background:rgba(255,255,255,0.95);
+border:3px double #ff8fb8;
+outline:6px solid rgba(255,182,217,0.35);
+border-radius:24px;
 max-width:480px;
-width:100%;
+width:94%;
 margin:0 auto;
-padding:110px 46px 120px;
+padding:36px 26px 42px;
 text-align:center;
 box-shadow:0 16px 36px rgba(0,0,0,0.14);
 opacity:0;
 transform:translateY(26px);
 transition:all 0.9s ease;
 position:relative;
-}
-.lembar > *{
-position:relative;
-z-index:2;
 }
 .lembar.show{
 opacity:1;
@@ -143,27 +132,26 @@ color:#e86aa8;
 font-size:28px;
 margin:12px 0;
 }
-h3{
-font-family:'Marcellus',serif;
-color:#5b8ab0;
-margin:12px 0 6px;
-}
 p{
 line-height:1.85;
 font-size:15.5px;
 font-weight:300;
 }
 .arab{
-font-size:22px;
-line-height:2;
-color:#5b8ab0;
+font-size:20px;
+line-height:2.2;
+color:#2f5d7d;
+font-weight:500;
+background:#ffffff;
+border-radius:12px;
+padding:10px 8px;
 }
 .ayatBox{
-background:rgba(255,255,255,0.92);
+background:#ffffff;
 border-radius:16px;
 padding:24px;
 margin:20px 2px;
-border:1px solid #ffb6d9;
+border:2px solid #ff8fb8;
 }
 .ayatTerjemah{
 font-family:'Marcellus',serif;
@@ -207,7 +195,7 @@ display:block;
 font-family:'Marcellus',serif;
 }
 .eventCard{
-background:rgba(255,255,255,0.94);
+background:rgba(255,255,255,0.97);
 border-radius:170px 170px 22px 22px;
 padding:38px 22px 32px;
 margin:22px 6px;
@@ -240,16 +228,6 @@ font-size:15px;
 font-family:'Jost',sans-serif;
 background:#ffffff;
 }
-select{
-width:100%;
-padding:13px;
-margin:8px 0;
-border:1.5px solid #ffb6d9;
-border-radius:14px;
-font-size:15px;
-font-family:'Jost',sans-serif;
-background:#ffffff;
-}
 textarea{
 width:100%;
 padding:13px;
@@ -262,7 +240,7 @@ background:#ffffff;
 resize:vertical;
 }
 .kartu{
-background:rgba(255,255,255,0.94);
+background:rgba(255,255,255,0.97);
 border:1px solid #ffb6d9;
 border-radius:14px;
 padding:16px;
@@ -424,7 +402,7 @@ transform:rotate(-1deg);
 <p><b>QS. Ar-Rum: 21</b></p>
 </div>
 <p class="arab">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-<p class="script" style="font-size:34px;color:#e86aa8;margin:10px 0" id="teksPembuka">Assalamu'alaikum Wr. Wb.</p>
+<p class="script" style="font-size:26px;color:#e86aa8;margin:10px 0" id="teksPembuka">Assalamu'alaikum Wr. Wb.</p>
 <p id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaa Allah kami akan menyelenggarakan acara pernikahan putra-putri kami:</p>
 </div>
 <div class="jarak"></div>
@@ -537,7 +515,7 @@ a.n. <span id="rekDanaNama">Raka & Sinta</span><br>
 <div class="lembar reveal">
 <img id="fotoPenutup" class="oval" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
 <p>Atas kehadiran dan do'a restu dari Bapak/Ibu/Saudara/i sekalian, kami mengucapkan Terima Kasih.</p>
-<p class="script" style="font-size:30px;color:#e86aa8;margin:12px 0" id="teksPenutup">Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fi khair</p>
+<p class="script" style="font-size:28px;color:#e86aa8;margin:12px 0" id="teksPenutup">Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fi khair</p>
 <p id="teksSalam" style="font-style:italic">Wassalamu'alaikum Wr. Wb.</p>
 <p style="margin-top:14px">Kami yang berbahagia</p>
 <h2 id="namaPenutup" style="color:#5aa8d8">Raka & Sinta</h2>
@@ -606,7 +584,7 @@ a.n. <span id="rekDanaNama">Raka & Sinta</span><br>
 <audio id="musik" loop></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalMawar3') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalTaman') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -686,7 +664,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg[id] = e.target.result;
 document.getElementById(id).src = e.target.result;
-localStorage.setItem('cfgFinalMawar3', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalTaman', JSON.stringify(cfg));
 alert('Foto terpasang');
 };
 r.readAsDataURL(f);
@@ -699,7 +677,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalMawar3', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalTaman', JSON.stringify(cfg));
 alert('MP3 terpasang: ' + f.name);
 }
 function simpanAdmin(){
@@ -724,12 +702,12 @@ cfg.alamat = document.getElementById('admAlamat').value.trim();
 cfg.bca = document.getElementById('admBca').value.trim();
 cfg.bri = document.getElementById('admBri').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
-localStorage.setItem('cfgFinalMawar3', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalTaman', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalMawar3');
+localStorage.removeItem('cfgFinalTaman');
 location.reload();
 }
 function bukaAdmin(){
@@ -782,7 +760,7 @@ el('s').textContent = String(ss).padStart(2,'0');
 function pilihHadir(v){
 document.getElementById('hadir').value = v;
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalMawar3') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalTaman') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -799,7 +777,7 @@ alert('Isi nama & ucapan ya');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalMawar3', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalTaman', JSON.stringify(tamu));
 tampil();
 alert('Makasih');
 }
