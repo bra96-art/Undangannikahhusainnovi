@@ -63,10 +63,12 @@ p{line-height:1.85;font-size:15px;font-weight:400}
 .pinShadow{width:48px;height:10px;border-radius:50%;background:rgba(47,93,125,0.25);margin-top:10px;animation:bayang 1.4s ease-in-out infinite;position:relative;z-index:2}
 @keyframes bayang{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(.7);opacity:.4}}
 .mapLabel{margin-top:12px;background:#ffffff;border:1.5px solid #c9a86a;color:#2f5d7d;font-weight:600;font-size:13px;padding:8px 16px;border-radius:999px;position:relative;z-index:2;box-shadow:0 6px 14px rgba(47,93,125,0.12);max-width:90%;text-align:center;line-height:1.5}
-.galeri{display:flex !important;gap:14px !important;overflow-x:auto !important;scroll-snap-type:x mandatory !important;padding:14px 4px 18px !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important;width:100% !important}
+.galeri{display:flex !important;gap:18px !important;overflow-x:auto !important;scroll-snap-type:x mandatory !important;padding:20px 6px 22px !important;scrollbar-width:none !important;-webkit-overflow-scrolling:touch !important;width:100% !important;perspective:1200px !important}
 .galeri::-webkit-scrollbar{display:none !important}
-.galeri img{flex:0 0 88% !important;width:88% !important;height:auto !important;object-fit:contain !important;scroll-snap-align:center !important;border-radius:18px !important;border:none !important;background:transparent !important;box-shadow:0 12px 28px rgba(47,93,125,0.16) !important;opacity:.45 !important;transform:scale(.9) rotate(-1deg) !important;filter:blur(1.5px) saturate(.8) !important;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .65s ease,filter .65s ease,box-shadow .65s ease !important}
-.galeri img.aktif{opacity:1 !important;transform:scale(1) rotate(0deg) !important;filter:blur(0) saturate(1.05) !important;box-shadow:0 18px 36px rgba(47,93,125,0.28) !important}
+.galeri img{flex:0 0 82% !important;width:82% !important;height:auto !important;object-fit:contain !important;scroll-snap-align:center !important;border-radius:18px !important;border:none !important;background:transparent !important;box-shadow:0 18px 36px rgba(47,93,125,0.22) !important;opacity:.5 !important;transform:rotateY(38deg) scale(.86) translateZ(-60px) !important;filter:blur(1.2px) saturate(.85) !important;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .7s ease,filter .7s ease,box-shadow .7s ease !important;transform-style:preserve-3d !important}
+.galeri img.aktif{opacity:1 !important;transform:rotateY(0deg) scale(1) translateZ(0) !important;filter:blur(0) saturate(1.08) !important;box-shadow:0 24px 44px rgba(47,93,125,0.32) !important}
+.galeri img.sebelum{transform:rotateY(38deg) scale(.86) translateZ(-60px) !important}
+.galeri img.sesudah{transform:rotateY(-38deg) scale(.86) translateZ(-60px) !important}
 .galeriDots{display:flex;justify-content:center;gap:7px;margin-top:6px}
 .galeriDots span{width:8px;height:8px;border-radius:50%;background:#b8d4e8;display:block;transition:all .4s cubic-bezier(.22,1,.36,1)}
 .galeriDots span.aktif{background:#2f5d7d;width:26px;border-radius:99px}
@@ -135,7 +137,7 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <div class="jarak"></div>
 <div class="lembar reveal" id="couple">
 <p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
-<p class="sambutan" id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa'ala, kami bermaksud mengundang teman, sahabat, dan saudara untuk hadir di acara pernikahan kami:</p>
+<p class="sambutan" id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami bermaksud mengundang teman-teman, sahabat, dan saudara untuk hadir dan memberikan do'a restu di acara pernikahan kami:</p>
 <img id="fotoWanita" class="arch" src="wanita.jpg">
 <h2 class="namaMempelai" id="namaWanitaFull" style="color:#c2708f">Novi Dewi Lestari, S.E.</h2>
 <p id="ortuWanita">Putri dari Bapak Bambang Lestari & Ibu Dewi Lestari</p>
@@ -178,11 +180,13 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <h2 style="color:#2f5d7d">Galeri</h2>
 <p class="kataSimpel" id="kataSimpel">Atas izin Allah, kami dipertemukan dan dipersatukan dalam ikatan suci.</p>
 <div class="galeri" id="galeriSlider">
+<img id="galCloneAwal" src="penutup.jpg">
 <img id="gal1" src="home.jpg">
 <img id="gal2" src="pria.jpg">
 <img id="gal3" src="wanita.jpg">
 <img id="gal4" src="cincin.jpg">
 <img id="gal5" src="penutup.jpg">
+<img id="galCloneAkhir" src="home.jpg">
 </div>
 <div class="galeriDots" id="galeriDots"><span class="aktif"></span><span></span><span></span><span></span><span></span></div>
 <p style="font-size:12px;color:#94a3b8;margin-top:6px">Geser ke samping buat liat foto lain</p>
@@ -209,10 +213,11 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <div class="jarak"></div>
 <div class="lembar reveal" id="penutup">
 <img id="fotoPenutup" class="oval" src="penutup.jpg">
-<p>Atas kehadiran dan do'a restu dari Bapak/Ibu/Saudara/i sekalian, kami mengucapkan Terima Kasih.</p>
+<p id="teksPenutup">Atas kehadiran dan do'a restu dari Bapak/Ibu/Saudara/i sekalian, kami mengucapkan Terima Kasih.</p>
 <p class="arab" id="barakArab">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
 <p class="ayatTerjemah" id="barakArti">"Semoga Allah memberkahimu dan mengumpulkan kalian berdua dalam kebaikan."</p>
 <p class="arab">وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+<p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila teman-teman berkenan hadir dan memberikan do'a restu kepada kedua mempelai.</p>
 </div>
 <div class="jarak"></div>
 <div class="lembar reveal coverPenutup" id="coverPenutup">
@@ -237,6 +242,7 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <label>Galeri URL pisah koma</label><textarea id="admGaleri" rows="2"></textarea>
 <label>Kata Simpel Galeri</label><textarea id="admKataSimpel" rows="2"></textarea>
 <label>QRIS (upload file)</label><input type="file" accept="image/*" onchange="uploadQris(this)">
+<label>Nama di Cover & Home - contoh: Husain & Novi</label><input id="admNamaCover" placeholder="Husain & Novi">
 <label>Nama Pria Lengkap</label><input id="admNamaPria">
 <label>Ortu Pria</label><input id="admOrtuPria">
 <label>Nama Wanita Lengkap</label><input id="admNamaWanita">
@@ -245,17 +251,21 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <label>Tanggal Countdown (2026-12-20T09:00:00+07:00)</label><input id="admTanggal">
 <label>Musik (upload MP3 dari berkas)</label><input type="file" accept="audio/*" onchange="uploadMp3(this)">
 <label>Musik URL</label><input id="admLagu">
-<label>Sambutan</label><textarea id="admSambutan" rows="3"></textarea>
+<label>Pesan Pembuka / Sambutan - buat teman-teman</label><textarea id="admSambutan" rows="3"></textarea>
+<label>Pesan Penutup</label><textarea id="admPenutup" rows="3"></textarea>
 <label>Terjemah Ayat</label><textarea id="admAyat" rows="3"></textarea>
 <label>Barakallah Arab</label><textarea id="admBarakArab" rows="2"></textarea>
 <label>Barakallah Arti</label><textarea id="admBarakArti" rows="2"></textarea>
 <label>Jam Akad (contoh: Pukul 09.00 WIB s.d Selesai)</label><input id="admJamAkad">
 <label>Tempat Akad</label><input id="admTempatAkad">
-<label>Alamat Akad / Maps Akad</label><input id="admAlamatAkad">
+<label>Alamat Akad - tulisan yang tampil</label><input id="admAlamatAkad">
+<label>Link Google Maps Akad - paste link maps di sini, beda sama alamat</label><input id="admLinkAkad" placeholder="https://maps.app.goo.gl/xxxx">
 <label>Jam Resepsi (contoh: Pukul 11.00 WIB s.d Selesai)</label><input id="admJamResepsi">
 <label>Tempat Resepsi</label><input id="admTempatResepsi">
-<label>Alamat Resepsi / Maps Resepsi</label><input id="admAlamatResepsi">
+<label>Alamat Resepsi - tulisan yang tampil</label><input id="admAlamatResepsi">
+<label>Link Google Maps Resepsi - paste link maps di sini, beda sama alamat</label><input id="admLinkResepsi" placeholder="https://maps.app.goo.gl/xxxx">
 <label>Nomor DANA</label><input id="admDana">
+<label>a.n. DANA - nama pemilik</label><input id="admDanaNama" placeholder="Husain & Novi">
 <label>Template WA (pakai {nama} dan {link})</label><textarea id="admWaTemplate" rows="4"></textarea>
 <label>Kirim Undangan ke Tamu via WA (1 nama 1 kiriman, buat 100 tamu ulangin)</label><input id="waNamaTamu" placeholder="Nama tamu, contoh: Budi">
 <button class="btn" onclick="kirimWA()">Kirim via WhatsApp</button>
@@ -265,26 +275,29 @@ iframe{width:100%;height:260px;border:0;border-radius:14px;margin:14px 0}
 <div id="navBawah"><button class="active" onclick="ke('home',this)">⌂</button><button onclick="ke('couple',this)">♡</button><button onclick="ke('event',this)">◷</button><button onclick="ke('gallery',this)">▦</button><button onclick="ke('wishes',this)">✉</button><button onclick="ke('penutup',this)">✦</button></div>
 <button id="adminBtn" onclick="bukaAdmin()">⚙</button>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
-<audio id="musik" loop preload="none"></audio>
+<audio id="musik" loop preload="auto"></audio>
 <script>
 const q = new URLSearchParams(location.search);
 let cfg = JSON.parse(localStorage.getItem('cfgFinallOren') || '{}');
 function setT(id, v){ if(v){ document.getElementById(id).textContent = v; } }
 function setS(id, v){ if(v){ document.getElementById(id).src = v; } }
+function syncClone(){ let g1=document.getElementById('gal1'), g5=document.getElementById('gal5'); let ca=document.getElementById('galCloneAwal'), cb=document.getElementById('galCloneAkhir'); if(g1&&cb) cb.src=g1.src; if(g5&&ca) ca.src=g5.src; }
 function applyCfg(){
 setS('fotoCover', cfg.fotoCover); setS('fotoHome2', cfg.fotoHome); setS('fotoPenutup', cfg.fotoPenutup);
 setS('fotoPria', cfg.fotoPria); setS('fotoWanita', cfg.fotoWanita); setS('qrisImg', cfg.qris);
-if(cfg.galeri){ cfg.galeri.split(',').forEach((u,i)=>{ let e = document.getElementById('gal' + (i+1)); if(e && u.trim()){ e.src = u.trim(); } }); }
+if(cfg.galeri){ cfg.galeri.split(',').forEach((u,i)=>{ let e = document.getElementById('gal' + (i+1)); if(e && u.trim()){ e.src = u.trim(); } }); syncClone(); }
 setT('namaPriaFull', cfg.namaPria); setT('ortuPria', cfg.ortuPria); setT('namaWanitaFull', cfg.namaWanita); setT('ortuWanita', cfg.ortuWanita);
 setT('tglSave', cfg.tglTampil); setT('tglCover', cfg.tglTampil); setT('tglHome', cfg.tglTampil); setT('tglAkad', cfg.tglTampil); setT('tglResepsi', cfg.tglTampil);
-setT('teksSambutan', cfg.sambutan); setT('ayatTerjemah', cfg.ayat); setT('barakArab', cfg.barakArab); setT('barakArti', cfg.barakArti); setT('kataSimpel', cfg.kataSimpel);
+setT('teksSambutan', cfg.sambutan); setT('teksPenutup', cfg.penutup); setT('ayatTerjemah', cfg.ayat); setT('barakArab', cfg.barakArab); setT('barakArti', cfg.barakArti); setT('kataSimpel', cfg.kataSimpel);
 setT('jamAkad', cfg.jamAkad); setT('namaTempatAkad', cfg.tempatAkad); setT('alamatAkad', cfg.alamatAkad);
 setT('jamResepsi', cfg.jamResepsi); setT('namaTempatResepsi', cfg.tempatResepsi); setT('alamatResepsi', cfg.alamatResepsi);
 setT('labelAkad', cfg.tempatAkad); setT('labelResepsi', cfg.tempatResepsi);
-setT('rekDana', cfg.dana);
-if(cfg.alamatAkad){ let qa = encodeURIComponent(cfg.alamatAkad); document.getElementById('btnMapsAkad').href = 'https://www.google.com/maps/search/?api=1&query=' + qa; }
-if(cfg.alamatResepsi){ let qr = encodeURIComponent(cfg.alamatResepsi); document.getElementById('btnMapsResepsi').href = 'https://www.google.com/maps/search/?api=1&query=' + qr; }
-if(cfg.namaPria && cfg.namaWanita){ let a = cfg.namaPria.split(' ')[0]; let b = cfg.namaWanita.split(' ')[0]; document.getElementById('judulCover').textContent = a + ' & ' + b; document.getElementById('namaHome').textContent = a + ' & ' + b; }
+setT('rekDana', cfg.dana); setT('rekDanaNama', cfg.danaNama);
+let linkAkad = (cfg.linkAkad && cfg.linkAkad.trim()) ? cfg.linkAkad.trim() : (cfg.alamatAkad ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.alamatAkad) : 'https://www.google.com/maps/search/?api=1&query=Jakarta');
+let linkResepsi = (cfg.linkResepsi && cfg.linkResepsi.trim()) ? cfg.linkResepsi.trim() : (cfg.alamatResepsi ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.alamatResepsi) : 'https://www.google.com/maps/search/?api=1&query=Jakarta');
+document.getElementById('btnMapsAkad').href = linkAkad;
+document.getElementById('btnMapsResepsi').href = linkResepsi;
+if(cfg.namaCover && cfg.namaCover.trim()){ document.getElementById('judulCover').textContent = cfg.namaCover.trim(); document.getElementById('namaHome').textContent = cfg.namaCover.trim(); } else if(cfg.namaPria && cfg.namaWanita){ let a = cfg.namaPria.split(' ')[0]; let b = cfg.namaWanita.split(' ')[0]; document.getElementById('judulCover').textContent = a + ' & ' + b; document.getElementById('namaHome').textContent = a + ' & ' + b; }
 let tamu = q.get('to') || q.get('nama') || 'Tamu Undangan';
 document.getElementById('namaTamu').textContent = tamu; document.getElementById('namaTamu2').textContent = tamu;
 let lagu = cfg.lagu || 'https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b4a419f.mp3';
@@ -296,6 +309,7 @@ document.getElementById('admFotoPria').value = cfg.fotoPria && cfg.fotoPria.star
 document.getElementById('admFotoWanita').value = cfg.fotoWanita && cfg.fotoWanita.startsWith('http') ? cfg.fotoWanita : '';
 document.getElementById('admGaleri').value = cfg.galeri || '';
 document.getElementById('admKataSimpel').value = cfg.kataSimpel || '';
+document.getElementById('admNamaCover').value = cfg.namaCover || '';
 document.getElementById('admNamaPria').value = cfg.namaPria || '';
 document.getElementById('admOrtuPria').value = cfg.ortuPria || '';
 document.getElementById('admNamaWanita').value = cfg.namaWanita || '';
@@ -304,22 +318,26 @@ document.getElementById('admTglTampil').value = cfg.tglTampil || '';
 document.getElementById('admTanggal').value = cfg.tanggal || '2026-12-20T09:00:00+07:00';
 document.getElementById('admLagu').value = lagu.startsWith('http') ? lagu : '';
 document.getElementById('admSambutan').value = cfg.sambutan || '';
+document.getElementById('admPenutup').value = cfg.penutup || '';
 document.getElementById('admAyat').value = cfg.ayat || '';
 document.getElementById('admBarakArab').value = cfg.barakArab || '';
 document.getElementById('admBarakArti').value = cfg.barakArti || '';
 document.getElementById('admJamAkad').value = cfg.jamAkad || '';
 document.getElementById('admTempatAkad').value = cfg.tempatAkad || '';
 document.getElementById('admAlamatAkad').value = cfg.alamatAkad || '';
+document.getElementById('admLinkAkad').value = cfg.linkAkad || '';
 document.getElementById('admJamResepsi').value = cfg.jamResepsi || '';
 document.getElementById('admTempatResepsi').value = cfg.tempatResepsi || '';
 document.getElementById('admAlamatResepsi').value = cfg.alamatResepsi || '';
+document.getElementById('admLinkResepsi').value = cfg.linkResepsi || '';
 document.getElementById('admDana').value = cfg.dana || '';
+document.getElementById('admDanaNama').value = cfg.danaNama || '';
 document.getElementById('admWaTemplate').value = cfg.waTemplate || 'Assalamu\'alaikum Wr. Wb.\n\nTanpa mengurangi rasa hormat, kami mengundang {nama} untuk hadir di acara pernikahan kami.\n\nInfo lengkap undangan bisa dibuka di link berikut:\n{link}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila {nama} berkenan hadir.\n\nTerima kasih.';
 }
 function uploadFoto(inp, id){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ if(id==='fotoCover'){ cfg.fotoCover = e.target.result; setS('fotoCover', e.target.result); } else if(id==='fotoHome2'){ cfg.fotoHome = e.target.result; setS('fotoHome2', e.target.result); } else if(id==='fotoPenutup'){ cfg.fotoPenutup = e.target.result; setS('fotoPenutup', e.target.result); } else { cfg[id] = e.target.result; document.getElementById(id).src = e.target.result; } localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('Foto terpasang dari berkas'); }; r.readAsDataURL(f); }
-function uploadGaleri(inp, idx){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ let id = 'gal' + (idx+1); document.getElementById(id).src = e.target.result; let arr = (cfg.galeri || '').split(','); arr[idx] = e.target.result; cfg.galeri = arr.join(','); localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('Galeri ' + (idx+1) + ' terpasang'); }; r.readAsDataURL(f); }
+function uploadGaleri(inp, idx){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ let id = 'gal' + (idx+1); document.getElementById(id).src = e.target.result; let arr = (cfg.galeri || '').split(','); arr[idx] = e.target.result; cfg.galeri = arr.join(','); localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); syncClone(); alert('Galeri ' + (idx+1) + ' terpasang'); }; r.readAsDataURL(f); }
 function uploadQris(inp){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ cfg.qris = e.target.result; document.getElementById('qrisImg').src = e.target.result; localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('QRIS terpasang'); }; r.readAsDataURL(f); }
-function uploadMp3(inp){ let f = inp.files[0]; if(!f){return;} let url = URL.createObjectURL(f); cfg.lagu = url; document.getElementById('musik').src = url; localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); alert('MP3 terpasang dari berkas: ' + f.name); }
+function uploadMp3(inp){ let f = inp.files[0]; if(!f){return;} let r = new FileReader(); r.onload = function(e){ cfg.lagu = e.target.result; document.getElementById('musik').src = e.target.result; try{ localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); }catch(err){ alert('MP3 kepanjangan buat kesimpen, pake link MP3 aja ya'); } document.getElementById('musik').play().catch(()=>{}); alert('MP3 terpasang: ' + f.name); }; r.readAsDataURL(f); }
 function simpanAdmin(){
 cfg.fotoCover = document.getElementById('admFotoCover').value.trim() || cfg.fotoCover;
 cfg.fotoHome = document.getElementById('admFotoHome').value.trim() || cfg.fotoHome;
@@ -328,6 +346,7 @@ cfg.fotoPria = document.getElementById('admFotoPria').value.trim() || cfg.fotoPr
 cfg.fotoWanita = document.getElementById('admFotoWanita').value.trim() || cfg.fotoWanita;
 cfg.galeri = document.getElementById('admGaleri').value.trim() || cfg.galeri;
 cfg.kataSimpel = document.getElementById('admKataSimpel').value.trim();
+cfg.namaCover = document.getElementById('admNamaCover').value.trim();
 cfg.namaPria = document.getElementById('admNamaPria').value.trim();
 cfg.ortuPria = document.getElementById('admOrtuPria').value.trim();
 cfg.namaWanita = document.getElementById('admNamaWanita').value.trim();
@@ -336,16 +355,20 @@ cfg.tglTampil = document.getElementById('admTglTampil').value.trim();
 cfg.tanggal = document.getElementById('admTanggal').value.trim();
 let laguBaru = document.getElementById('admLagu').value.trim(); if(laguBaru){ cfg.lagu = laguBaru; }
 cfg.sambutan = document.getElementById('admSambutan').value.trim();
+cfg.penutup = document.getElementById('admPenutup').value.trim();
 cfg.ayat = document.getElementById('admAyat').value.trim();
 cfg.barakArab = document.getElementById('admBarakArab').value.trim();
 cfg.barakArti = document.getElementById('admBarakArti').value.trim();
 cfg.jamAkad = document.getElementById('admJamAkad').value.trim();
 cfg.tempatAkad = document.getElementById('admTempatAkad').value.trim();
 cfg.alamatAkad = document.getElementById('admAlamatAkad').value.trim();
+cfg.linkAkad = document.getElementById('admLinkAkad').value.trim();
 cfg.jamResepsi = document.getElementById('admJamResepsi').value.trim();
 cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
+cfg.linkResepsi = document.getElementById('admLinkResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
+cfg.danaNama = document.getElementById('admDanaNama').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
 localStorage.setItem('cfgFinallOren', JSON.stringify(cfg)); applyCfg(); alert('Tersimpan');
 }
@@ -358,8 +381,8 @@ applyCfg();
 document.querySelectorAll('.lembar').forEach(el=>{ ['tl','tr','bl','br'].forEach(pos=>{ let d = document.createElement('div'); d.className = 'fc ' + pos; el.appendChild(d); }); });
 let coverBox = document.querySelector('.coverBox');
 if(coverBox){ ['tl','tr','bl','br'].forEach(pos=>{ let d = document.createElement('div'); d.className = 'fc ' + pos; coverBox.appendChild(d); }); }
-function bukaUndangan(e){ if(e){ e.stopPropagation(); } document.getElementById('cover').style.display = 'none'; document.getElementById('isi').style.display = 'block'; document.getElementById('navBawah').style.display = 'flex'; document.getElementById('musikBtn').style.display = 'block'; if(q.get('admin') === 'husain123'){ document.getElementById('adminBtn').style.display = 'block'; } window.scrollTo(0,0); document.getElementById('musik').play().catch(()=>{}); initReveal(); initSpy(); setTimeout(updateGaleri,100); }
-function toggleMusik(){ let a = document.getElementById('musik'); if(a.paused){ a.play(); }else{ a.pause(); } }
+function bukaUndangan(e){ if(e){ e.stopPropagation(); } document.getElementById('cover').style.display = 'none'; document.getElementById('isi').style.display = 'block'; document.getElementById('navBawah').style.display = 'flex'; document.getElementById('musikBtn').style.display = 'block'; if(q.get('admin') === 'husain123'){ document.getElementById('adminBtn').style.display = 'block'; } window.scrollTo(0,0); let a=document.getElementById('musik'); a.load(); a.play().catch(()=>{ setTimeout(()=>a.play().catch(()=>{}),300); }); initReveal(); initSpy(); setTimeout(()=>{ let s=document.getElementById('galeriSlider'); if(s){ let w=s.clientWidth*0.82+18; s.scrollLeft=w*1; updateGaleri3D(); } },300); }
+function toggleMusik(){ let a = document.getElementById('musik'); if(a.paused){ a.load(); a.play().catch(()=>{}); }else{ a.pause(); } }
 function ke(id, btn){ let targetEl = document.getElementById(id); targetEl.scrollIntoView({behavior:'smooth',block:'center'}); document.querySelectorAll('#navBawah button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
 const target = new Date(cfg.tanggal || '2026-12-20T09:00:00+07:00').getTime();
 setInterval(()=>{ let s = Math.max(0, target - Date.now()); let d = Math.floor(s/86400000); let h = Math.floor(s/3600000)%24; let m = Math.floor(s/60000)%60; let ss = Math.floor(s/1000)%60; let el = i => document.getElementById(i); if(el('d')){ el('d').textContent = String(d).padStart(2,'0'); el('h').textContent = String(h).padStart(2,'0'); el('m').textContent = String(m).padStart(2,'0'); let sEl = el('s'); if(sEl){ sEl.textContent = String(ss).padStart(2,'0'); } } },1000);
@@ -372,8 +395,9 @@ function initReveal(){ let obs = new IntersectionObserver(es=>{ es.forEach(e=>{ 
 function initSpy(){ let spy = new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ let ids = ['home','couple','event','gallery','wishes','penutup']; let idx = ids.indexOf(e.target.id); document.querySelectorAll('#navBawah button').forEach((b,i)=>{ b.classList.toggle('active', i===idx); }); } }); },{threshold:0.35}); ['home','couple','event','gallery','wishes','penutup'].forEach(id=>{ let el = document.getElementById(id); if(el) spy.observe(el); }); }
 document.addEventListener('pointerdown',function(e){ let r=document.createElement('span'); r.className='ripple'; r.style.left=e.clientX+'px'; r.style.top=e.clientY+'px'; r.style.width='28px'; r.style.height='28px'; document.body.appendChild(r); setTimeout(()=>r.remove(),650); });
 let sliderGaleri = document.getElementById('galeriSlider');
-function updateGaleri(){ if(!sliderGaleri) return; let w = sliderGaleri.clientWidth * 0.88; let idx = Math.round(sliderGaleri.scrollLeft / w); document.querySelectorAll('#galeriSlider img').forEach((img,i)=>{ img.classList.toggle('aktif', i===idx); }); document.querySelectorAll('#galeriDots span').forEach((d,i)=>{ d.classList.toggle('aktif', i===idx); }); }
-if(sliderGaleri){ sliderGaleri.addEventListener('scroll', updateGaleri, {passive:true}); window.addEventListener('resize', updateGaleri); setTimeout(updateGaleri,300); }
+function updateGaleri3D(){ if(!sliderGaleri) return; let w = sliderGaleri.clientWidth * 0.82 + 18; let idx = Math.round(sliderGaleri.scrollLeft / w); let realIdx = idx - 1; if(realIdx < 0) realIdx = 4; if(realIdx > 4) realIdx = 0; document.querySelectorAll('#galeriSlider img').forEach((img,i)=>{ img.classList.toggle('aktif', i===idx); img.classList.toggle('sebelum', i<idx); img.classList.toggle('sesudah', i>idx); }); document.querySelectorAll('#galeriDots span').forEach((d,i)=>{ d.classList.toggle('aktif', i===realIdx); }); }
+function loopGaleri(){ if(!sliderGaleri) return; let w = sliderGaleri.clientWidth * 0.82 + 18; let max = sliderGaleri.scrollWidth - sliderGaleri.clientWidth; if(sliderGaleri.scrollLeft <= 0){ sliderGaleri.scrollLeft = w * 5; } else if(sliderGaleri.scrollLeft >= max - 2){ sliderGaleri.scrollLeft = w * 1; } updateGaleri3D(); }
+if(sliderGaleri){ sliderGaleri.addEventListener('scroll', loopGaleri, {passive:true}); window.addEventListener('resize', updateGaleri3D); setTimeout(()=>{ let w = sliderGaleri.clientWidth * 0.82 + 18; sliderGaleri.scrollLeft = w * 1; updateGaleri3D(); },300); }
 </script>
 </body>
   </html>
