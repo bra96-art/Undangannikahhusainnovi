@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Husain & Novi</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Amiri&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Amiri&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{
 margin:0;
@@ -16,16 +16,9 @@ scroll-behavior:smooth;
 }
 body{
 font-family:'Plus Jakarta Sans',sans-serif;
-background:
-radial-gradient(circle at 12% 18%, rgba(90,168,216,0.38) 0%, transparent 42%),
-radial-gradient(circle at 88% 22%, rgba(255,143,184,0.20) 0%, transparent 38%),
-radial-gradient(circle at 18% 82%, rgba(111,195,247,0.30) 0%, transparent 42%),
-radial-gradient(circle at 85% 88%, rgba(255,182,217,0.22) 0%, transparent 40%),
-linear-gradient(180deg,#d9efff 0%,#cceeff 38%,#ffe6f2 72%,#ffd9ea 100%);
-background-attachment:fixed;
+background:linear-gradient(180deg,#d9efff 0%,#cceeff 40%,#ffe6f2 75%,#ffd9ea 100%);
 color:#334155;
 overflow-x:hidden;
-letter-spacing:0.2px;
 }
 .cover{
 min-height:100vh;
@@ -35,22 +28,18 @@ justify-content:center;
 padding:20px;
 }
 .coverBox{
-background:
-radial-gradient(circle at 15% 12%, rgba(90,168,216,0.22) 0%, transparent 38%),
-radial-gradient(circle at 88% 88%, rgba(255,143,184,0.18) 0%, transparent 38%),
-linear-gradient(rgba(255,255,255,0.96),rgba(255,255,255,0.96));
+background:#ffffff;
 border-radius:22px;
-padding:56px 38px;
+padding:52px 34px;
 text-align:center;
 max-width:420px;
 width:100%;
-box-shadow:0 24px 60px rgba(47,93,125,0.16);
+box-shadow:0 16px 36px rgba(47,93,125,0.14);
 border:1.5px solid #b8d4e8;
 outline:1px solid #c9a86a;
 outline-offset:-12px;
 position:relative;
 overflow:hidden;
-backdrop-filter:blur(6px);
 }
 .coverBox:before{
 content:'';
@@ -73,7 +62,7 @@ height:255px;
 object-fit:cover;
 border-radius:110px 110px 18px 18px;
 border:4px solid #ffffff;
-box-shadow:0 16px 30px rgba(51,65,85,0.18);
+box-shadow:0 12px 24px rgba(51,65,85,0.15);
 margin:18px auto 12px;
 display:block;
 background:#dbeafe;
@@ -88,7 +77,6 @@ font-weight:800;
 letter-spacing:1px;
 line-height:1.25;
 text-align:center;
-white-space:normal;
 width:100%;
 margin:6px 0;
 background:linear-gradient(135deg,#2f5d7d 20%,#5aa8d8 55%,#c9a86a 100%);
@@ -106,7 +94,6 @@ letter-spacing:1px;
 font-size:13px;
 margin-top:14px;
 line-height:1.7;
-font-family:'Plus Jakarta Sans',sans-serif;
 }
 #namaTamu{
 color:#2f5d7d;
@@ -117,58 +104,43 @@ display:inline-block;
 background:linear-gradient(135deg,#2f5d7d 0%,#5aa8d8 60%,#e8a0bf 100%);
 color:#ffffff;
 border:none;
-padding:14px 36px;
+padding:14px 34px;
 border-radius:30px;
 font-size:13px;
 letter-spacing:1px;
 text-transform:uppercase;
 cursor:pointer;
 margin-top:18px;
-box-shadow:0 10px 20px rgba(90,168,216,0.35);
 font-family:'Plus Jakarta Sans',sans-serif;
 font-weight:600;
 text-decoration:none;
-transition:0.3s;
-}
-.btn:hover{
-transform:translateY(-2px);
-box-shadow:0 16px 28px rgba(90,168,216,0.35);
 }
 .lembar{
-background:
-radial-gradient(circle at 12% 10%, rgba(90,168,216,0.28) 0%, transparent 36%),
-radial-gradient(circle at 88% 14%, rgba(255,143,184,0.18) 0%, transparent 34%),
-radial-gradient(circle at 15% 88%, rgba(111,195,247,0.24) 0%, transparent 38%),
-radial-gradient(circle at 90% 90%, rgba(255,182,217,0.18) 0%, transparent 36%),
-linear-gradient(rgba(255,255,255,0.94),rgba(255,255,255,0.94));
+background:#ffffff;
 max-width:480px;
 width:94%;
 margin:0 auto;
-padding:60px 40px;
+padding:56px 36px;
 text-align:center;
-box-shadow:0 16px 36px rgba(51,65,85,0.12);
+box-shadow:0 12px 28px rgba(51,65,85,0.10);
 opacity:0;
-transition:all 1s cubic-bezier(.22,1,.36,1);
+transition:transform 0.8s ease,opacity 0.8s ease;
 position:relative;
 border-radius:22px;
 border:1.5px solid #b8d4e8;
 outline:1px solid #c9a86a;
 outline-offset:-12px;
 overflow:hidden;
-backdrop-filter:blur(6px);
 }
 .lembar.slide-left{
-transform:translateX(-110px) scale(0.96) rotate(-1deg);
-filter:blur(4px);
+transform:translateX(-70px);
 }
 .lembar.slide-right{
-transform:translateX(110px) scale(0.96) rotate(1deg);
-filter:blur(4px);
+transform:translateX(70px);
 }
 .lembar.show{
 opacity:1;
-transform:translateX(0) scale(1) rotate(0deg);
-filter:blur(0);
+transform:translateX(0);
 }
 .lembar:before{
 content:'';
@@ -189,7 +161,7 @@ pointer-events:none;
 .fc.tr{top:12px;right:12px;border-top:2px solid #c9a86a;border-right:2px solid #c9a86a}
 .fc.bl{bottom:12px;left:12px;border-bottom:2px solid #c9a86a;border-left:2px solid #c9a86a}
 .fc.br{bottom:12px;right:12px;border-bottom:2px solid #c9a86a;border-right:2px solid #c9a86a}
-.jarak{height:70px}
+.jarak{height:64px}
 h2{
 font-family:'Playfair Display',serif;
 font-weight:700;
@@ -203,14 +175,12 @@ p{
 line-height:1.85;
 font-size:15px;
 font-weight:400;
-font-family:'Plus Jakarta Sans',sans-serif;
 }
 .arab{
 font-family:'Amiri',serif;
 font-size:19px;
 line-height:1.9;
 color:#2f5d7d;
-font-weight:400;
 }
 .sambutan{
 font-family:'Cormorant Garamond',serif;
@@ -240,7 +210,7 @@ height:270px;
 object-fit:cover;
 border-radius:115px 115px 16px 16px;
 border:4px solid #ffffff;
-box-shadow:0 14px 28px rgba(51,65,85,0.16);
+box-shadow:0 12px 24px rgba(51,65,85,0.14);
 margin:12px auto;
 display:block;
 background:#dbeafe;
@@ -262,9 +232,7 @@ text-transform:none;
 color:#2f5d7d;
 }
 #ortuWanita,#ortuPria{
-font-family:'Plus Jakarta Sans',sans-serif;
 font-size:15px;
-font-weight:400;
 color:#475569;
 }
 .count{
@@ -275,17 +243,14 @@ flex-wrap:wrap;
 margin:20px 0;
 }
 .count div{
-background:linear-gradient(135deg,#2f5d7d 0%,#5aa8d8 55%,#8ec9e8 80%,#e8a0bf 100%);
+background:linear-gradient(135deg,#2f5d7d 0%,#5aa8d8 60%,#e8a0bf 100%);
 color:#ffffff;
-border-radius:18px;
-padding:16px 10px;
+border-radius:16px;
+padding:14px 8px;
 min-width:68px;
-box-shadow:0 8px 18px rgba(47,93,125,0.25);
-border:1px solid rgba(255,255,255,0.35);
-backdrop-filter:blur(4px);
 }
 .count b{
-font-size:28px;
+font-size:26px;
 display:block;
 font-family:'Playfair Display',serif;
 font-weight:700;
@@ -294,24 +259,19 @@ font-weight:700;
 font-size:11px;
 letter-spacing:2px;
 text-transform:uppercase;
-opacity:0.9;
-font-family:'Plus Jakarta Sans',sans-serif;
 }
 .eventCard{
 background:#ffffff;
 border-radius:18px;
-padding:28px 22px;
+padding:26px 20px;
 margin:20px 6px;
-box-shadow:0 14px 32px rgba(47,93,125,0.08);
 border:1px solid #dbeafe;
 width:100%;
 }
 #jamAkad,#jamResepsi{
-font-family:'Plus Jakarta Sans',sans-serif;
 font-size:16px;
 font-weight:600;
 color:#2f5d7d;
-letter-spacing:0.3px;
 }
 #namaTempatAkad,#namaTempatResepsi{
 font-family:'Playfair Display',serif;
@@ -320,16 +280,13 @@ font-weight:700;
 color:#1e293b;
 }
 #alamatAkad,#alamatResepsi{
-font-family:'Plus Jakarta Sans',sans-serif;
 font-size:14px;
-font-weight:400;
 color:#64748b;
 }
 #tglAkad,#tglResepsi{
 font-family:'Playfair Display',serif;
 font-size:24px;
 font-weight:700;
-letter-spacing:1px;
 }
 .galeri{
 display:grid;
@@ -344,11 +301,6 @@ height:160px;
 object-fit:cover;
 border-radius:14px;
 border:3px solid #ffffff;
-box-shadow:0 8px 18px rgba(51,65,85,0.12);
-transition:0.5s;
-}
-.galeri img:hover{
-transform:scale(1.04);
 }
 input{
 width:100%;
@@ -359,7 +311,6 @@ border-radius:12px;
 font-size:15px;
 font-family:'Plus Jakarta Sans',sans-serif;
 background:#ffffff;
-transition:0.3s;
 }
 textarea{
 width:100%;
@@ -371,12 +322,10 @@ font-size:15px;
 font-family:'Plus Jakarta Sans',sans-serif;
 background:#ffffff;
 resize:vertical;
-transition:0.3s;
 }
 input:focus,textarea:focus{
 outline:none;
 border-color:#5aa8d8;
-box-shadow:0 0 0 4px rgba(90,168,216,0.15);
 }
 .kartu{
 background:#ffffff;
@@ -388,8 +337,6 @@ margin:12px 0;
 text-align:left;
 line-height:1.7;
 width:100%;
-box-shadow:0 6px 16px rgba(47,93,125,0.06);
-font-family:'Plus Jakarta Sans',sans-serif;
 }
 .kataSimpel{
 font-family:'Cormorant Garamond',serif;
@@ -410,7 +357,6 @@ letter-spacing:2px;
 color:#2f5d7d;
 }
 #rekDana{
-font-family:'Plus Jakarta Sans',sans-serif;
 font-size:20px;
 font-weight:700;
 letter-spacing:1px;
@@ -427,28 +373,30 @@ position:fixed;
 bottom:12px;
 left:50%;
 transform:translateX(-50%);
-background:rgba(255,255,255,0.97);
+background:#ffffff;
 border-radius:32px;
-padding:7px 8px;
+padding:6px;
 display:none;
-gap:4px;
+gap:2px;
 z-index:999;
-box-shadow:0 12px 26px rgba(51,65,85,0.18);
+box-shadow:0 10px 22px rgba(51,65,85,0.16);
 border:1px solid rgba(201,168,106,0.35);
-backdrop-filter:blur(10px);
+width:94vw;
+max-width:420px;
+box-sizing:border-box;
 }
 #navBawah button{
+flex:1;
 background:transparent;
 border:none;
-padding:9px 13px;
+padding:9px 4px;
 cursor:pointer;
 border-radius:24px;
 font-family:'Plus Jakarta Sans',sans-serif;
 font-size:12px;
 font-weight:600;
 color:#2f5d7d;
-letter-spacing:0.5px;
-transition:0.3s;
+white-space:nowrap;
 }
 #navBawah button.active{
 background:linear-gradient(135deg,#2f5d7d,#5aa8d8);
@@ -458,15 +406,14 @@ color:#ffffff;
 position:fixed;
 bottom:86px;
 right:14px;
-width:50px;
-height:50px;
+width:48px;
+height:48px;
 border-radius:50%;
 background:linear-gradient(135deg,#2f5d7d,#5aa8d8);
 color:#ffffff;
 border:none;
 font-size:20px;
 z-index:999;
-box-shadow:0 10px 22px rgba(47,93,125,0.30);
 cursor:pointer;
 display:none;
 }
@@ -483,7 +430,6 @@ border:none;
 z-index:999;
 font-size:18px;
 cursor:pointer;
-box-shadow:0 10px 22px rgba(0,0,0,0.25);
 display:none;
 }
 #adminModal{
@@ -512,16 +458,6 @@ height:260px;
 border:0;
 border-radius:14px;
 margin:14px 0;
-}
-.petal{
-position:fixed;
-pointer-events:none;
-z-index:998;
-animation:burst 1.4s ease-out forwards;
-}
-@keyframes burst{
-0%{transform:translate(0,0) scale(1);opacity:1}
-100%{transform:translate(var(--x),var(--y)) scale(0.6) rotate(120deg);opacity:0}
 }
 .hadirBtn{
 flex:1;
@@ -553,7 +489,7 @@ background:#ffffff;
 <div class="cover" id="cover">
 <div class="coverBox">
 <p class="coverTitle">THE WEDDING OF</p>
-<img id="fotoHome" class="oval" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
+<img id="fotoHome" class="oval" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop">
 <h1 class="judulCover" id="judulCover">Husain & Novi</h1>
 <p class="tanggalCover" id="tglCover">Minggu, 20 Desember 2026</p>
 <div class="tamuBox">
@@ -568,7 +504,7 @@ background:#ffffff;
 <div id="isi" style="display:none">
 <div class="lembar reveal" id="home">
 <p style="letter-spacing:5px;font-size:12px;color:#5aa8d8;font-family:'Cormorant Garamond',serif;font-weight:700">THE WEDDING OF</p>
-<img id="fotoHome2" class="arch" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
+<img id="fotoHome2" class="arch" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop">
 <h2 id="namaHome" style="color:#2f5d7d">Husain & Novi</h2>
 <p class="tanggalCover" id="tglHome">Minggu, 20 Desember 2026</p>
 <p style="margin-top:10px">Kepada Yth. <b id="namaTamu2" style="color:#2f5d7d">Tamu Undangan</b></p>
@@ -577,11 +513,11 @@ background:#ffffff;
 <div class="lembar reveal" id="couple">
 <p class="arab">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
 <p class="sambutan" id="teksSambutan">Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, kami bermaksud mengundang teman, sahabat, dan saudara untuk hadir di acara pernikahan kami:</p>
-<img id="fotoWanita" class="arch" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&auto=format&fit=crop">
+<img id="fotoWanita" class="arch" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop">
 <h2 class="namaMempelai" id="namaWanitaFull" style="color:#c2708f">Novi Dewi Lestari, S.E.</h2>
 <p id="ortuWanita">Putri dari Bapak Bambang Lestari & Ibu Dewi Lestari</p>
 <p class="script" style="font-size:44px;color:#c9a86a;margin:12px 0">&</p>
-<img id="fotoPria" class="arch" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&auto=format&fit=crop">
+<img id="fotoPria" class="arch" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop">
 <h2 class="namaMempelai" id="namaPriaFull" style="color:#2f5d7d">Husain Aditya Pratama, S.T.</h2>
 <p id="ortuPria">Putra dari Bapak Ahmad Pratama & Ibu Siti Pratama</p>
 </div>
@@ -609,7 +545,7 @@ background:#ffffff;
 <p id="jamAkad"><b>Pukul 09.00 WIB s.d Selesai</b></p>
 <p><b id="namaTempatAkad">Masjid / Gedung Akad</b></p>
 <p id="alamatAkad">Jl. Merdeka No. 123, Jakarta</p>
-<iframe id="mapAkad" src="https://www.google.com/maps?q=Jakarta&output=embed"></iframe>
+<iframe id="mapAkad" loading="lazy" src="https://www.google.com/maps?q=Jakarta&output=embed"></iframe>
 <a class="btn" id="btnMapsAkad" href="https://www.google.com/maps/search/?api=1&query=Jakarta" target="_blank">Lihat Maps Akad</a>
 </div>
 <div class="eventCard">
@@ -618,7 +554,7 @@ background:#ffffff;
 <p id="jamResepsi"><b>Pukul 11.00 WIB s.d Selesai</b></p>
 <p><b id="namaTempatResepsi">Gedung Resepsi</b></p>
 <p id="alamatResepsi">Jl. Merdeka No. 123, Jakarta</p>
-<iframe id="mapResepsi" src="https://www.google.com/maps?q=Jakarta&output=embed"></iframe>
+<iframe id="mapResepsi" loading="lazy" src="https://www.google.com/maps?q=Jakarta&output=embed"></iframe>
 <a class="btn" id="btnMapsResepsi" href="https://www.google.com/maps/search/?api=1&query=Jakarta" target="_blank">Lihat Maps Resepsi</a>
 </div>
 </div>
@@ -626,12 +562,12 @@ background:#ffffff;
 <div class="lembar reveal" id="gallery">
 <h2 style="color:#2f5d7d">Galeri</h2>
 <p class="kataSimpel" id="kataSimpel">Atas izin Allah, kami dipertemukan dan dipersatukan dalam ikatan suci.</p>
-<img id="fotoHome3" class="oval" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
+<img id="fotoHome3" class="oval" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop">
 <div class="galeri">
-<img id="gal1" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop">
-<img id="gal2" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&auto=format&fit=crop">
-<img id="gal3" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&auto=format&fit=crop">
-<img id="gal4" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop">
+<img id="gal1" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&auto=format&fit=crop">
+<img id="gal2" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=500&auto=format&fit=crop">
+<img id="gal3" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500&auto=format&fit=crop">
+<img id="gal4" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&auto=format&fit=crop">
 </div>
 </div>
 <div class="jarak"></div>
@@ -661,13 +597,13 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 </div>
 <div class="kartu" style="text-align:center">
 <b>QRIS</b><br>
-<img id="qrisImg" class="qrisImg" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&auto=format&fit=crop">
+<img id="qrisImg" class="qrisImg" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&auto=format&fit=crop">
 <p style="font-size:13px;margin-top:8px">Scan untuk transfer</p>
 </div>
 </div>
 <div class="jarak"></div>
 <div class="lembar reveal">
-<img id="fotoPenutup" class="oval" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&auto=format&fit=crop">
+<img id="fotoPenutup" class="oval" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop">
 <p>Atas kehadiran dan do'a restu dari Bapak/Ibu/Saudara/i sekalian, kami mengucapkan Terima Kasih.</p>
 <p class="arab" id="barakArab">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
 <p class="ayatTerjemah" id="barakArti">"Semoga Allah memberkahimu dan mengumpulkan kalian berdua dalam kebaikan."</p>
@@ -755,10 +691,10 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 </div>
 <button id="adminBtn" onclick="bukaAdmin()">⚙</button>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
-<audio id="musik" loop></audio>
+<audio id="musik" loop preload="none"></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalKunci') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgRinganFinal') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -869,7 +805,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
+localStorage.setItem('cfgRinganFinal', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -886,7 +822,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
+localStorage.setItem('cfgRinganFinal', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -900,7 +836,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
+localStorage.setItem('cfgRinganFinal', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -913,7 +849,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
+localStorage.setItem('cfgRinganFinal', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -944,12 +880,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
+localStorage.setItem('cfgRinganFinal', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalKunci');
+localStorage.removeItem('cfgRinganFinal');
 location.reload();
 }
 function bukaAdmin(){
@@ -990,34 +926,6 @@ d.className = 'fc ' + pos;
 coverBox.appendChild(d);
 });
 }
-function burstBunga(x, y){
-for(let i=0;i<8;i++){
-let p = document.createElement('div');
-p.className = 'petal';
-p.textContent = '✦';
-p.style.color = '#5aa8d8';
-p.style.left = x + 'px';
-p.style.top = y + 'px';
-p.style.fontSize = (10 + Math.random()*12) + 'px';
-let sudut = Math.random()*Math.PI*2;
-let jarak = 40 + Math.random()*70;
-p.style.setProperty('--x', Math.cos(sudut)*jarak + 'px');
-p.style.setProperty('--y', Math.sin(sudut)*jarak + 'px');
-document.body.appendChild(p);
-setTimeout(()=>p.remove(), 1500);
-}
-}
-document.addEventListener('click', (e)=>{
-burstBunga(e.clientX, e.clientY);
-});
-let terakhirScroll = 0;
-window.addEventListener('scroll', ()=>{
-let sekarang = Date.now();
-if(sekarang - terakhirScroll > 3000){
-burstBunga(window.innerWidth/2, 120);
-terakhirScroll = sekarang;
-}
-});
 function bukaUndangan(e){
 if(e){
 e.stopPropagation();
@@ -1032,7 +940,6 @@ document.getElementById('adminBtn').style.display = 'block';
 window.scrollTo(0,0);
 document.getElementById('musik').play().catch(()=>{});
 initReveal();
-burstBunga(window.innerWidth/2, window.innerHeight/2);
 }
 function toggleMusik(){
 let a = document.getElementById('musik');
@@ -1047,8 +954,8 @@ let targetEl = document.getElementById(id);
 targetEl.classList.remove('show');
 setTimeout(()=>{
 targetEl.scrollIntoView({behavior:'smooth',block:'center'});
-setTimeout(()=>targetEl.classList.add('show'),350);
-},120);
+setTimeout(()=>targetEl.classList.add('show'),300);
+},100);
 document.querySelectorAll('#navBawah button').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 }
@@ -1072,7 +979,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalKunci') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuRinganFinal') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -1090,7 +997,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalKunci', JSON.stringify(tamu));
+localStorage.setItem('tamuRinganFinal', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
@@ -1110,7 +1017,7 @@ e.target.classList.add('show');
 e.target.classList.remove('show');
 }
 });
-},{threshold:0.15});
+},{threshold:0.12});
 list.forEach(el=>o.observe(el));
 }
 </script>
