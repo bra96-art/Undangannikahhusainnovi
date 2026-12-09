@@ -758,7 +758,7 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <audio id="musik" loop></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalSlide') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalKunci') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -869,7 +869,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinalSlide', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -886,7 +886,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgFinalSlide', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -900,7 +900,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgFinalSlide', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -913,7 +913,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalSlide', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -944,12 +944,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgFinalSlide', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalKunci', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalSlide');
+localStorage.removeItem('cfgFinalKunci');
 location.reload();
 }
 function bukaAdmin(){
@@ -1026,7 +1026,9 @@ document.getElementById('cover').style.display = 'none';
 document.getElementById('isi').style.display = 'block';
 document.getElementById('navBawah').style.display = 'flex';
 document.getElementById('musikBtn').style.display = 'block';
+if(q.get('admin') === 'husain123'){
 document.getElementById('adminBtn').style.display = 'block';
+}
 window.scrollTo(0,0);
 document.getElementById('musik').play().catch(()=>{});
 initReveal();
@@ -1070,7 +1072,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalSlide') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalKunci') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -1088,7 +1090,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalSlide', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalKunci', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
@@ -1113,4 +1115,4 @@ list.forEach(el=>o.observe(el));
 }
 </script>
 </body>
-                     </html>
+  </html>
