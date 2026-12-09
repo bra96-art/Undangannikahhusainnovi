@@ -374,10 +374,10 @@ bottom:12px;
 left:50%;
 transform:translateX(-50%);
 background:#ffffff;
-border-radius:32px;
+border-radius:20px;
 padding:6px;
 display:none;
-gap:2px;
+gap:4px;
 z-index:999;
 box-shadow:0 10px 22px rgba(51,65,85,0.16);
 border:1px solid rgba(201,168,106,0.35);
@@ -389,14 +389,22 @@ box-sizing:border-box;
 flex:1;
 background:transparent;
 border:none;
-padding:9px 2px;
+padding:8px 2px;
 cursor:pointer;
-border-radius:24px;
+border-radius:14px;
 font-family:'Plus Jakarta Sans',sans-serif;
-font-size:11px;
+font-size:10px;
 font-weight:600;
 color:#2f5d7d;
-white-space:nowrap;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:2px;
+line-height:1.1;
+}
+#navBawah button span{
+font-size:19px;
+line-height:1;
 }
 #navBawah button.active{
 background:linear-gradient(135deg,#2f5d7d,#5aa8d8);
@@ -404,7 +412,7 @@ color:#ffffff;
 }
 #musikBtn{
 position:fixed;
-bottom:86px;
+bottom:92px;
 right:14px;
 width:48px;
 height:48px;
@@ -419,7 +427,7 @@ display:none;
 }
 #adminBtn{
 position:fixed;
-bottom:86px;
+bottom:92px;
 left:14px;
 width:46px;
 height:46px;
@@ -683,19 +691,19 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <button class="btn" style="background:#555555" onclick="resetAdmin()">Reset Semua</button>
 </div>
 <div id="navBawah">
-<button class="active" onclick="ke('home',this)">Home</button>
-<button onclick="ke('couple',this)">Couple</button>
-<button onclick="ke('event',this)">Event</button>
-<button onclick="ke('gallery',this)">Gallery</button>
-<button onclick="ke('wishes',this)">Wishes</button>
-<button onclick="ke('penutup',this)">Penutup</button>
+<button class="active" onclick="ke('home',this)"><span>⌂</span>Home</button>
+<button onclick="ke('couple',this)"><span>♡</span>Couple</button>
+<button onclick="ke('event',this)"><span>◷</span>Event</button>
+<button onclick="ke('gallery',this)"><span>▦</span>Gallery</button>
+<button onclick="ke('wishes',this)"><span>✉</span>Wishes</button>
+<button onclick="ke('penutup',this)"><span>✦</span>Penutup</button>
 </div>
 <button id="adminBtn" onclick="bukaAdmin()">⚙</button>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
 <audio id="musik" loop preload="none"></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgRingan6Menu') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinal6Kotak') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -806,7 +814,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgRingan6Menu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -823,7 +831,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgRingan6Menu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -837,7 +845,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgRingan6Menu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -850,7 +858,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgRingan6Menu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -881,12 +889,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgRingan6Menu', JSON.stringify(cfg));
+localStorage.setItem('cfgFinal6Kotak', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgRingan6Menu');
+localStorage.removeItem('cfgFinal6Kotak');
 location.reload();
 }
 function bukaAdmin(){
@@ -980,7 +988,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuRingan6Menu') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinal6Kotak') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -998,7 +1006,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuRingan6Menu', JSON.stringify(tamu));
+localStorage.setItem('tamuFinal6Kotak', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
