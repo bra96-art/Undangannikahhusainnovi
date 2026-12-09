@@ -124,7 +124,8 @@ padding:56px 36px;
 text-align:center;
 box-shadow:0 12px 28px rgba(51,65,85,0.10);
 opacity:0;
-transition:transform 0.8s ease,opacity 0.8s ease;
+transition:transform 0.7s ease,opacity 0.7s ease;
+will-change:transform,opacity;
 position:relative;
 border-radius:22px;
 border:1.5px solid #b8d4e8;
@@ -133,10 +134,10 @@ outline-offset:-12px;
 overflow:hidden;
 }
 .lembar.slide-left{
-transform:translateX(-70px);
+transform:translateX(-56px);
 }
 .lembar.slide-right{
-transform:translateX(70px);
+transform:translateX(56px);
 }
 .lembar.show{
 opacity:1;
@@ -368,11 +369,15 @@ font-size:17px;
 font-weight:600;
 font-style:italic;
 }
+#penutup{
+padding:64px 36px;
+text-align:center;
+}
 #navBawah{
 position:fixed;
-bottom:12px;
-left:12px;
-right:12px;
+bottom:10px;
+left:10px;
+right:10px;
 margin:0 auto;
 max-width:480px;
 background:#ffffff;
@@ -388,25 +393,20 @@ box-sizing:border-box;
 #navBawah button{
 flex:1 1 0;
 min-width:0;
+height:48px;
 background:transparent;
 border:none;
-padding:8px 1px;
-cursor:pointer;
 border-radius:14px;
-font-family:'Plus Jakarta Sans',sans-serif;
-font-size:9px;
-font-weight:600;
-color:#2f5d7d;
 display:flex;
-flex-direction:column;
 align-items:center;
-gap:2px;
-line-height:1.1;
-overflow:hidden;
+justify-content:center;
+font-size:22px;
+color:#2f5d7d;
+cursor:pointer;
+transition:transform 0.2s ease,background 0.2s ease;
 }
-#navBawah button span{
-font-size:18px;
-line-height:1;
+#navBawah button:active{
+transform:scale(0.92);
 }
 #navBawah button.active{
 background:linear-gradient(135deg,#2f5d7d,#5aa8d8);
@@ -414,7 +414,7 @@ color:#ffffff;
 }
 #musikBtn{
 position:fixed;
-bottom:92px;
+bottom:80px;
 right:14px;
 width:48px;
 height:48px;
@@ -429,7 +429,7 @@ display:none;
 }
 #adminBtn{
 position:fixed;
-bottom:92px;
+bottom:80px;
 left:14px;
 width:46px;
 height:46px;
@@ -618,8 +618,8 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <p class="arab" id="barakArab">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
 <p class="ayatTerjemah" id="barakArti">"Semoga Allah memberkahimu dan mengumpulkan kalian berdua dalam kebaikan."</p>
 <p class="arab">وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
-<p style="margin-top:14px">Kami yang berbahagia</p>
-<h2 id="namaPenutup" style="color:#2f5d7d">Husain & Novi</h2>
+<p style="margin-top:18px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#64748b">Kami yang berbahagia</p>
+<h2 id="namaPenutup" style="color:#2f5d7d;font-size:32px;margin-top:6px">Husain & Novi</h2>
 </div>
 </div>
 <div id="adminModal">
@@ -693,19 +693,19 @@ a.n. <span id="rekDanaNama">Husain & Novi</span><br>
 <button class="btn" style="background:#555555" onclick="resetAdmin()">Reset Semua</button>
 </div>
 <div id="navBawah">
-<button class="active" onclick="ke('home',this)"><span>⌂</span>Home</button>
-<button onclick="ke('couple',this)"><span>♡</span>Couple</button>
-<button onclick="ke('event',this)"><span>◷</span>Event</button>
-<button onclick="ke('gallery',this)"><span>▦</span>Gallery</button>
-<button onclick="ke('wishes',this)"><span>✉</span>Wishes</button>
-<button onclick="ke('penutup',this)"><span>✦</span>Penutup</button>
+<button class="active" onclick="ke('home',this)">⌂</button>
+<button onclick="ke('couple',this)">♡</button>
+<button onclick="ke('event',this)">◷</button>
+<button onclick="ke('gallery',this)">▦</button>
+<button onclick="ke('wishes',this)">✉</button>
+<button onclick="ke('penutup',this)">✦</button>
 </div>
 <button id="adminBtn" onclick="bukaAdmin()">⚙</button>
 <button id="musikBtn" onclick="toggleMusik()">♪</button>
 <audio id="musik" loop preload="none"></audio>
 <script>
 const q = new URLSearchParams(location.search);
-let cfg = JSON.parse(localStorage.getItem('cfgFinalFixNav') || '{}');
+let cfg = JSON.parse(localStorage.getItem('cfgFinalIcon') || '{}');
 function setT(id, v){
 if(v){
 document.getElementById(id).textContent = v;
@@ -816,7 +816,7 @@ setS('fotoPenutup', e.target.result);
 }else{
 document.getElementById(id).src = e.target.result;
 }
-localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
 alert('Foto terpasang dari berkas');
 };
 r.readAsDataURL(f);
@@ -833,7 +833,7 @@ document.getElementById(id).src = e.target.result;
 let arr = (cfg.galeri || '').split(',');
 arr[idx] = e.target.result;
 cfg.galeri = arr.join(',');
-localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
 alert('Galeri ' + (idx+1) + ' terpasang');
 };
 r.readAsDataURL(f);
@@ -847,7 +847,7 @@ let r = new FileReader();
 r.onload = function(e){
 cfg.qris = e.target.result;
 document.getElementById('qrisImg').src = e.target.result;
-localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
 alert('QRIS terpasang');
 };
 r.readAsDataURL(f);
@@ -860,7 +860,7 @@ return;
 let url = URL.createObjectURL(f);
 cfg.lagu = url;
 document.getElementById('musik').src = url;
-localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
 alert('MP3 terpasang dari berkas: ' + f.name);
 }
 function simpanAdmin(){
@@ -891,12 +891,12 @@ cfg.tempatResepsi = document.getElementById('admTempatResepsi').value.trim();
 cfg.alamatResepsi = document.getElementById('admAlamatResepsi').value.trim();
 cfg.dana = document.getElementById('admDana').value.trim();
 cfg.waTemplate = document.getElementById('admWaTemplate').value;
-localStorage.setItem('cfgFinalFixNav', JSON.stringify(cfg));
+localStorage.setItem('cfgFinalIcon', JSON.stringify(cfg));
 applyCfg();
 alert('Tersimpan');
 }
 function resetAdmin(){
-localStorage.removeItem('cfgFinalFixNav');
+localStorage.removeItem('cfgFinalIcon');
 location.reload();
 }
 function bukaAdmin(){
@@ -963,10 +963,10 @@ a.pause();
 function ke(id, btn){
 let targetEl = document.getElementById(id);
 targetEl.classList.remove('show');
-setTimeout(()=>{
+requestAnimationFrame(()=>{
 targetEl.scrollIntoView({behavior:'smooth',block:'center'});
-setTimeout(()=>targetEl.classList.add('show'),300);
-},100);
+setTimeout(()=>targetEl.classList.add('show'),250);
+});
 document.querySelectorAll('#navBawah button').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 }
@@ -990,7 +990,7 @@ document.getElementById('hadir').value = v;
 document.querySelectorAll('.hadirBtn').forEach(b=>b.classList.remove('pilih'));
 btn.classList.add('pilih');
 }
-let tamu = JSON.parse(localStorage.getItem('tamuFinalFixNav') || '[]');
+let tamu = JSON.parse(localStorage.getItem('tamuFinalIcon') || '[]');
 function tampil(){
 let h = '';
 tamu.slice().reverse().forEach(t=>{
@@ -1008,7 +1008,7 @@ alert('Isi nama & ucapan ya, biar kami tau siapa yang kirim do\'a');
 return;
 }
 tamu.push({nama:n,hadir:hd,ucapan:u,waktu:new Date().toLocaleString('id-ID')});
-localStorage.setItem('tamuFinalFixNav', JSON.stringify(tamu));
+localStorage.setItem('tamuFinalIcon', JSON.stringify(tamu));
 tampil();
 document.getElementById('ucapan').value = '';
 alert('Makasih ' + n + ', ucapan kamu udah masuk');
@@ -1033,4 +1033,4 @@ list.forEach(el=>o.observe(el));
 }
 </script>
 </body>
-  </html>
+                                      </html>
